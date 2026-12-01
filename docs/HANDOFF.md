@@ -51,7 +51,9 @@
 - ✅ D1 库 homealone 已建，schema.sql 已执行（5 张表）。
 - ✅ Pages 项目 homealoneai（构建 `npm run build`，输出 `dist`），首次部署成功；绑定 APP → homealone、DB → site-events。
 - ✅ 自定义域名 homealoneai.app 已添加（CNAME → homealoneai.pages.dev），初始化中。
-- 待办：Google OAuth、fal、Creem、Resend 环境变量；GSC/Bing；www 跳转。
+- ✅ 00:00 https://homealoneai.app 已上线（未开放生成模式）：首页、/api/me、sitemap、robots 均正常。
+- ⚠️ Git 自动部署没触发：Cloudflare 显示"项目与 Git 账户断开"，push fbdccb9 后没有新部署。当前线上是手动"重试部署"的 41c7b4a（功能代码完整，只差这条文档提交）。修法：GitHub → Settings → Applications → Cloudflare Workers and Pages → Configure → 仓库权限加上 homealoneai（需 Jiayi 本人操作）。修好前每次改代码要在 Cloudflare 手动重新部署。
+- 待办：GSC/Bing 提交；Google OAuth、fal、Creem、Resend 环境变量；www 跳转。
 
 ## 上线顺序（今天能做的先做）
 1. Jiayi：Cloudflare 买 homealoneai.app；GitHub 建私有仓库 `homealoneai`，给 Claude 推送权限。
