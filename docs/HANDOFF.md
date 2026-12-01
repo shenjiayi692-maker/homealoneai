@@ -46,6 +46,13 @@
 - ⏳ 还没有真实出图：拿到 FAL_KEY 后先每个特效跑 1–2 次，检查脸像不像、尖叫动作对不对，再把好的结果存成 `public/samples/<特效id>.webp`（页面会自动显示示例图，转化关键）。
 - 未做：域名、GitHub 仓库、Cloudflare 部署、GSC/Bing、Creem/fal/Google/Resend 账号、外链。
 
+### 2026-12-01 23:45 部署（Claude 在 Jiayi 的 Cloudflare 里操作，Jiayi 同意）
+- ✅ Jiayi 买了 homealoneai.app、建了 GitHub 私有仓库 shenjiayi692-maker/homealoneai；代码已推 main。
+- ✅ D1 库 homealone 已建，schema.sql 已执行（5 张表）。
+- ✅ Pages 项目 homealoneai（构建 `npm run build`，输出 `dist`），首次部署成功；绑定 APP → homealone、DB → site-events。
+- ✅ 自定义域名 homealoneai.app 已添加（CNAME → homealoneai.pages.dev），初始化中。
+- 待办：Google OAuth、fal、Creem、Resend 环境变量；GSC/Bing；www 跳转。
+
 ## 上线顺序（今天能做的先做）
 1. Jiayi：Cloudflare 买 homealoneai.app；GitHub 建私有仓库 `homealoneai`，给 Claude 推送权限。
 2. Claude：推代码；Jiayi 在 Cloudflare Pages 连仓库（构建 `npm run build`，输出 `dist`），绑定域名。→ **此时已可上线（未开放生成模式）**，立刻提交 GSC + sitemap、Bing。
