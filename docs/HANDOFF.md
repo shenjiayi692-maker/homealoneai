@@ -57,4 +57,10 @@
 ## 不要做
 - 不加 Grinch 等其他版权角色特效；不用电影原声。
 - 不用 A 线"技术门槛"标准评估这条线。
-- aura flex ai 是可选第二词，home alone ai 跑通前不开。
+- 不做 MAGI-2 视频模型词（已有同名站）。
+
+## 第二个词：aura flex ai（12/1 晚 A 线补充，home alone ai 上线后接着做）
+- 数据：Google Trends 美国近 7 天 "flex aura ai video" +2,300%，12/1 又开始上升；全球量已超过 burning bridges ai 峰值（主要是印度，付费能力弱 → 定价要考虑按次低价）。
+- 效果：黑白奢华风人像视频。
+- 域名：可注册 auraflex.ai（$89.98/年，最少 2 年）、auraflex.now；flexaura.io / .app / .xyz 已被注册。**待 Jiayi 决定买哪个。**
+- 做法：复用本仓库代码（特效全在 lib/effects.js、页面在 src/pages.json），另开仓库和域名；时机是 homealoneai.app 上线并提交 GSC 之后。
