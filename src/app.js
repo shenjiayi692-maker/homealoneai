@@ -1,0 +1,130 @@
+// Home Alone AI — page script: account pill, effect picker, upload, generate + poll, sign-in and plan dialogs.
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const ev = (e, d) => { try { navigator.sendBeacon('/api/e', JSON.stringify({ t: 'homealone', e, p: location.pathname, d: d || '' })); } catch (_) { /* ignore */ } };
+  const api = async (url, body) => {
+    const r = await fetch(url, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {});
+    let j = {}; try { j = await r.json(); } catch (_) { /* empty */ }
+    if (!r.ok) { const err = new Error(j.error || 'Something went wrong (' + r.status + ')'); err.code = j.code; err.status = r.status; throw err; }
+    return j;
+  };
+  let me = null, cfg = { live: false };
+  const open = (id) => { const d = $(id); if (d && !d.open) d.showModal(); };
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    if (t.matches('[data-close]')) t.closest('dialog').close();
+    if (t.matches('[data-copy]')) { navigator.clipboard.writeText(t.parentElement.textContent.replace(/^Copy/, '').trim()); t.textContent = 'Copied'; }
+    if (t.matches('[data-plan]')) buy(t.dataset.plan, t);
+    if (t.matches('[data-logout]')) api('/api/auth/logout', {}).then(() => location.reload());
+    if (t.matches('[data-login]')) open('#dlg-login');
+  });
+
+  // referrer as traffic source (domain only)
+  let src = ''; try { src = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : 'direct'; if (src === location.hostname) src = 'internal'; } catch (_) { /* ignore */ }
+  ev('view', src);
+
+  function renderAcct() {
+    const a = $('#acct'); if (!a) return;
+    if (me) a.innerHTML = `<span>${me.credits} credits</span> <button class="btn ghost" data-plan-open>Top up</button> <button class="btn ghost" data-logout>Sign out</button>`;
+    else a.innerHTML = '<button class="btn ghost" data-login>Sign in</button>';
+    const n = $('#credits-note');
+    if (n) n.textContent = !cfg.live ? 'Generation opens very soon — sign in and we\'ll email you.' : me ? `You have ${me.credits} credits.` : 'Sign in, pick a plan, generate. Failed runs are refunded.';
+  }
+  document.addEventListener('click', (e) => { if (e.target.matches('[data-plan-open]')) open('#dlg-plans'); });
+
+  async function buy(plan, btn) {
+    if (!me) { sessionStorage.setItem('after-login', 'plans'); return open('#dlg-login'); }
+    btn.disabled = true; ev('checkout', plan);
+    try { const j = await api('/api/checkout', { plan }); location.href = j.url; }
+    catch (err) { btn.disabled = false; alert(err.message); }
+  }
+
+  // ---- Google sign-in (Google Identity Services) ----
+  function initGoogle() {
+    if (!cfg.googleClientId || !$('#gbtn')) return;
+    const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+    s.onload = () => {
+      google.accounts.id.initialize({ client_id: cfg.googleClientId, callback: async (r) => {
+        try { await api('/api/auth/google', { credential: r.credential }); ev('login', 'google'); await refresh(); $('#dlg-login').close(); after(); } catch (err) { $('#email-msg').textContent = err.message; }
+      } });
+      google.accounts.id.renderButton($('#gbtn'), { theme: 'filled_blue', size: 'large', width: 340, text: 'continue_with' });
+    };
+    document.head.appendChild(s);
+  }
+  const after = () => { if (sessionStorage.getItem('after-login') === 'plans') { sessionStorage.removeItem('after-login'); if (me && me.credits < 2) open('#dlg-plans'); } };
+  $('#email-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault(); const m = $('#email-msg'); m.textContent = 'Sending…';
+    try { await api('/api/auth/email', { email: e.target.email.value, back: location.pathname }); m.textContent = 'Check your inbox for the sign-in link (and the spam folder).'; ev('login', 'email-sent'); }
+    catch (err) { m.textContent = err.message; }
+  });
+
+  async function refresh() { try { const j = await api('/api/me'); me = j.user; cfg = j.config; } catch (_) { me = null; } renderAcct(); }
+
+  // ---- tool ----
+  const tool = $('#tool');
+  let image = null;
+  if (tool) {
+    const drop = $('#drop'), file = $('#file');
+    drop.addEventListener('click', () => file.click());
+    drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') file.click(); });
+    drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
+    drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+    drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer.files[0]) load(e.dataTransfer.files[0]); });
+    file.addEventListener('change', () => file.files[0] && load(file.files[0]));
+    $('#go').addEventListener('click', generate);
+  }
+
+  // shrink to ≤1024 px JPEG so the upload is small and the models get a sane size
+  async function load(f) {
+    const status = $('#status'); status.textContent = '';
+    try {
+      const bmp = await createImageBitmap(f, { imageOrientation: 'from-image' });
+      const k = Math.min(1, 1024 / Math.max(bmp.width, bmp.height));
+      const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      image = c.toDataURL('image/jpeg', 0.88);
+      $('#drop-msg').innerHTML = `<img src="${image}" alt="your photo">Tap to change photo`;
+      ev('upload', 'ok');
+    } catch (_) { image = null; status.innerHTML = '<span class="err">Could not read that image. Try a JPG or PNG (on iPhone: Share → Save as JPEG, or take a screenshot).</span>'; ev('upload', 'fail'); }
+  }
+
+  async function generate() {
+    const status = $('#status'), result = $('#result'), go = $('#go');
+    const fx = document.querySelector('input[name=fx]:checked').value;
+    if (!image) return (status.innerHTML = '<span class="err">Upload a photo first.</span>');
+    if (!$('#consent').checked) return (status.innerHTML = '<span class="err">Please confirm you have permission to use this photo.</span>');
+    if (!me) { sessionStorage.setItem('after-login', 'plans'); return open('#dlg-login'); }
+    if (!cfg.live) return (status.innerHTML = 'Generation opens very soon. You\'re signed in — we\'ll email you the moment it\'s live.');
+    go.disabled = true; result.innerHTML = ''; ev('generate', fx);
+    status.innerHTML = 'Sending your photo…<div class="bar"><i></i></div>';
+    try {
+      const j = await api('/api/generate', { effect: fx, image });
+      me.credits = j.credits; renderAcct();
+      await poll(j.job, j.kind);
+    } catch (err) {
+      if (err.code === 'credits') { status.textContent = ''; open('#dlg-plans'); }
+      else status.innerHTML = `<span class="err">${err.message}</span>`;
+    } finally { go.disabled = false; }
+  }
+
+  async function poll(id, kind) {
+    const status = $('#status'), result = $('#result'), t0 = Date.now();
+    for (;;) {
+      await new Promise((r) => setTimeout(r, 4000));
+      const s = Math.round((Date.now() - t0) / 1000);
+      let j; try { j = await api('/api/job?id=' + encodeURIComponent(id)); } catch (err) { if (s > 900) throw err; continue; }
+      if (j.status === 'done') {
+        status.textContent = 'Done! Save it — links can expire.'; ev('gen_ok', kind);
+        result.innerHTML = kind === 'video'
+          ? `<video src="${j.url}" controls autoplay loop playsinline></video><p><a class="btn red" href="${j.url}" download target="_blank" rel="noopener">Download MP4</a></p>`
+          : `<img src="${j.url}" alt="Your Home Alone AI result"><p><a class="btn red" href="${j.url}" download target="_blank" rel="noopener">Download image</a></p>`;
+        return;
+      }
+      if (j.status === 'failed') { ev('gen_fail', kind); if (typeof j.credits === 'number') { me.credits = j.credits; renderAcct(); } throw new Error((j.error || 'Generation failed.') + ' Your credits were refunded.'); }
+      const step = j.stage === 'video' ? 'Animating your scene (step 2 of 2)…' : kind === 'video' ? 'Building your 1990 scene (step 1 of 2)…' : 'Developing your 1990 photo…';
+      status.innerHTML = `${step} ${s}s<div class="bar"><i></i></div>`;
+    }
+  }
+
+  refresh().then(() => { initGoogle(); after(); if (new URLSearchParams(location.search).get('buy')) open('#dlg-plans'); });
+})();

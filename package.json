@@ -1,0 +1,12 @@
+{
+  "name": "homealone-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Home Alone AI — turn a selfie into the 90s Christmas-movie scream video / photo (homealoneai.app).",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test-api.mjs",
+    "serve": "npm run build && python3 -m http.server 8091 --directory dist"
+  }
+}

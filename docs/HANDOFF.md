@@ -1,0 +1,60 @@
+# Home Alone AI（homealoneai.app）— D 线交接
+
+需求依据：`~/Projects/哥飞知识库/HANDOFF-AI特效新词线-2026-12-01.md`（A 线出的 HANDOFF）。本文件是 D 线的唯一依据，每做完一步就更新。
+
+## 目标（不变）
+抢 **home alone ai**：同名域名 → 当天上线并提交 GSC → 上线当天开始做外链 → 后补功能和内页。窗口约到 12/25。**这条线拼的是速度**，不用 A 线的"技术门槛"标准评估。
+
+## 已定（2026-12-01 Jiayi）
+- 域名 **homealoneai.app**（Jiayi 自己买）
+- 收款 **Creem**（代收代缴税），订阅 Starter $9.90/月 = 100 积分，Pro $19.90/月 = 220 积分
+- 模型 **fal.ai** 一个 key：照片步骤用 Nano Banana 2 edit，视频步骤用 Kling O3 standard 图生视频（5 秒，带声音）
+- 先付费后生成；登录用 Google + 邮箱链接（邮件走 Resend）
+
+## 产品
+- 照片特效 2 积分（约 $0.04–0.08 成本）；视频特效 10 积分 = 两步：Nano Banana 把用户放进 1990 场景（竖版 9:16）→ Kling 做 5 秒带声音视频（约 $0.56）。Pro 用满 22 条视频成本约 $13，毛利偏薄但大部分人用不满。
+- 6 个特效（`lib/effects.js` 是唯一配置，提示词、积分、模型都在里面）：
+  Aftershave Scream Video（主推）/ Scream Photo / 90s Christmas Movie Still / Booby-Trap Defender（照片）/ Booby-Trap Video / 1992 New York Christmas Video
+- 页面（`src/pages.json`）：首页 home alone ai、/home-alone-scream-ai/、/home-alone-ai-photo/、/home-alone-ai-video/、/home-alone-ai-trend/（免费提示词 + 教程，接信息类搜索，含麦当劳视频那类问题的 FAQ），另有 /pricing/ /privacy/ /terms/。
+- **版权/商标边界**：不用影片截图、原声、角色名、演员；提示词只描述"1990 圣诞喜剧的画面风格"；页脚和 FAQ 写明非官方、与 20th Century Studios / Disney 无关。HANDOFF 里的 Grinch 特效**没做**：Grinch 是苏斯博士的角色，生成角色本身就是侵权，风险高于收益。
+- 未上线模式：fal / Creem 环境变量没配齐时，网站照常可访问、可登录，生成按钮提示"马上开放"——这样域名一到就能先上线让 Google 收录。
+
+## 结构
+- `scripts/build.mjs` → `dist/`（静态页、sitemap、robots、og）。`SITE_URL`、`NOINDEX=1`（预览不收录）。
+- `functions/api/`（Cloudflare Pages Functions）：`me` `auth/google` `auth/email` `auth/verify` `auth/logout` `generate` `job` `checkout` `webhook/creem` `e`（匿名计数，写共用的 site-events 库）。
+- `lib/`：`effects.js`（特效配置）`fal.js`（fal 队列 API）`util.js`（会话、D1 帮助函数）。
+- `schema.sql`：D1 库 homealone 的表（users / sessions / login_tokens / jobs / payments）。
+- 测试：`npm test`（真 SQLite + 模拟 fal/Creem/Google/Resend，33 项，要求 failures: 0）。覆盖：登录、跨站拦截、没积分 402、Creem 签名校验、同一笔交易两个事件只加一次积分、续费按客户 ID 找人、照片任务、视频两步任务（视频只提交一次）、失败自动退积分且只退一次、邮箱链接一次性、未上线模式。
+
+## 环境变量（Cloudflare Pages → Settings → Variables，Secret 用加密）
+| 名称 | 说明 |
+|---|---|
+| FAL_KEY | fal.ai → API Keys |
+| CREEM_API_KEY | Creem → Developers → API key（测试期可用测试 key + `CREEM_TEST=1`）|
+| CREEM_WEBHOOK_SECRET | Creem → Developers → Webhooks，地址 `https://homealoneai.app/api/webhook/creem` |
+| CREEM_PRODUCT_STARTER / CREEM_PRODUCT_PRO | 两个月付订阅产品的 prod_ ID |
+| GOOGLE_CLIENT_ID | Google Cloud → OAuth 客户端（Web），授权 JS 来源 `https://homealoneai.app` |
+| RESEND_API_KEY / MAIL_FROM | Resend，验证域名后，例如 `Home Alone AI <hello@homealoneai.app>` |
+| 绑定 APP | D1 库 homealone（先在控制台执行 schema.sql）|
+| 绑定 DB | 共用 D1 库 site-events（和其他站一样）|
+| 可选 FAL_PHOTO_MODEL / FAL_VIDEO_MODEL | 换模型时用，默认见 lib/effects.js |
+
+## 状态
+### 2026-12-01 21:30–23:00 首版代码完成（Claude）
+- ✅ 5 个内容页 + 定价/隐私/条款，桌面和手机截图核过（无横向溢出）；前端上传→生成→轮询→出视频流程在浏览器里用模拟接口跑通。
+- ✅ 后端全部写完，`npm test` 33 项 failures 0。
+- ⏳ 还没有真实出图：拿到 FAL_KEY 后先每个特效跑 1–2 次，检查脸像不像、尖叫动作对不对，再把好的结果存成 `public/samples/<特效id>.webp`（页面会自动显示示例图，转化关键）。
+- 未做：域名、GitHub 仓库、Cloudflare 部署、GSC/Bing、Creem/fal/Google/Resend 账号、外链。
+
+## 上线顺序（今天能做的先做）
+1. Jiayi：Cloudflare 买 homealoneai.app；GitHub 建私有仓库 `homealoneai`，给 Claude 推送权限。
+2. Claude：推代码；Jiayi 在 Cloudflare Pages 连仓库（构建 `npm run build`，输出 `dist`），绑定域名。→ **此时已可上线（未开放生成模式）**，立刻提交 GSC + sitemap、Bing。
+3. Jiayi：建 D1 homealone、执行 schema.sql、绑定 APP/DB；建 Google OAuth 客户端 → 可登录。
+4. Jiayi：fal.ai 充 $20、拿 key；Creem 建两个产品 + webhook → 填环境变量 → 生成开放。先用 Creem 测试模式走一遍付款。
+5. Claude：真实跑样例、调提示词、放示例图。
+6. 外链（上线当天开始）：AI 工具目录提交、Reddit/X 发自己做的尖叫视频、TikTok 发成品（水印写网址）。
+
+## 不要做
+- 不加 Grinch 等其他版权角色特效；不用电影原声。
+- 不用 A 线"技术门槛"标准评估这条线。
+- aura flex ai 是可选第二词，home alone ai 跑通前不开。
