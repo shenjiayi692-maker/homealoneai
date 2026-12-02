@@ -11,17 +11,21 @@
 - 分类：AI Video Generator / AI Photo Effects / Image-to-Video
 - 定价写法：Paid（$9.90/mo, 100 credits）
 
-## 1. AI 工具目录（外链，免费的先做）
+## 1. AI 工具目录（外链）
 | 目录 | 提交入口 | 状态 |
 |---|---|---|
-| Turbo0 | 地址待查（独立开发者常用的快速审核目录） | 待提交 |
-| Toolwave | 地址待查（Product Hunt 上的免费目录，永久收录） | 待提交 |
-| Best AI Brands | https://bestaibrands.com/submit | 待提交 |
-| AIAI.Tools / Ai Tool List | https://tally.so/r/3NADy0 | 待提交（问是否回链，可选否） |
-| theaitouse | https://tally.so/r/mRgXKl | 待提交（不能用短链/联盟链） |
-| AiExpert.tools | https://tally.so/r/wodo5b | 待提交（免费审核最长 7 天） |
-| TopAI.tools | https://topai.tools/submit | **付费 $47 起，先不做** |
-提交时链接用 `https://homealoneai.app/?utm_source=<目录名>`。每个提交后在本表记日期和结果。
+| AIAI.Tools / Ai Tool List | https://tally.so/r/3NADy0 | ✅ 12/2 18:20 已提交（链接 ?utm_source=aiai.tools，截图 og.png，回链选"否"），人工审核 |
+| theaitouse | https://tally.so/r/mRgXKl | ✅ 12/2 18:22 已提交（分类 AI Video Generator，定价 Subscription，链接 ?utm_source=theaitouse），人工审核数天 |
+| AiExpert.tools | https://tally.so/r/wodo5b | ✅ 12/2 18:24 已提交（表单只收联系人：Jiayi Shen / Home Alone AI / hello@homealoneai.app），对方可能发邮件要工具详情，免费上线最长 7 天 |
+| Best AI Brands | https://bestaibrands.com/submit | ✖ 已改为付费（$10 起，"No FREE Submission"），跳过 |
+| Toolwave | toolwave.io | ✖ 域名已停放（失效），跳过 |
+| TopAI.tools | https://topai.tools/submit | 付费 $47 起，先不做 |
+| **需要账号的（Jiayi 登录一次后 Claude 代填）** | | |
+| Turbo0 | turbo0.com | 待做：DR 约 79，需要账号；有来源说免费、有来源说付费，登录后看 |
+| SaaSCity | saascity.io | 待做：免费永久 dofollow（DR 47），需要账号 |
+| findly.tools | findly.tools | 待做：DR 79，免费 + 付费，需看是否要账号 |
+| AlternativeTo | alternativeto.net | 待做：免费（不买加速审核，之前已定），需要账号；把 Home Alone AI 作为 AI 视频/照片特效工具的替代品 |
+提交时链接用 `https://homealoneai.app/?utm_source=<目录名>`。
 
 ## 2. 短视频（TikTok / Reels / YouTube Shorts）
 - 账号：已有闲置的 TikTok/YouTube 号可用（YouTube 用 Jiayi Builds Tools 前先确认当前频道）。
@@ -42,3 +46,4 @@
 ## 记录
 | 日期 | 渠道 | 链接 | 结果（访问/开始/付费） |
 |---|---|---|---|
+| 12/2 | aiai.tools / theaitouse / aiexpert.tools | 见上表 | 待审核 |
