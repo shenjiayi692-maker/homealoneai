@@ -25,7 +25,7 @@ h1{font-size:42px;line-height:1.1;margin:12px 0 10px}
 .fx label:has(input:checked){border-color:var(--red2);background:#fff6f2}
 .fx b{display:block;font-size:15px;margin-bottom:3px}
 .fx .cr{display:block;margin-top:6px;font:700 11px ui-monospace,monospace;color:var(--green)}
-.fx img{width:100%;border-radius:5px;margin-bottom:6px;aspect-ratio:4/5;object-fit:cover}
+.fx video,.fx img{width:100%;border-radius:5px;margin-bottom:6px;aspect-ratio:4/5;object-fit:cover}
 .up{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .drop{flex:1 1 280px;border:2px dashed #c9b79c;border-radius:8px;padding:22px;text-align:center;cursor:pointer;background:#fffdf8;font:15px system-ui,sans-serif;color:var(--mute)}
 .drop.over{border-color:var(--red2)}

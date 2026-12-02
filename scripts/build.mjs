@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { EFFECTS, PLANS, perPlan } from '../lib/effects.js';
+import { EFFECTS, PLANS, perPlan, PORTRAIT } from '../lib/effects.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = (process.env.SITE_URL || 'https://homealoneai.app').replace(/\/$/, '');
@@ -22,7 +22,7 @@ const copyDir = (from, to) => { if (!fs.existsSync(from)) return; for (const f o
 copyDir(path.join(root, 'public'), dist);
 // own scripts/styles get ?v=<content hash> so a deploy never mixes new pages with cached old scripts
 const ver = {};
-for (const f of ['app.js', 'styles.css']) { const s = fs.readFileSync(path.join(root, 'src', f)); write(f, s); ver[f] = crypto.createHash('sha1').update(s).digest('hex').slice(0, 10); }
+for (const f of ['app.js', 'admin.js', 'styles.css']) { const s = fs.readFileSync(path.join(root, 'src', f)); write(f, s); ver[f] = crypto.createHash('sha1').update(s).digest('hex').slice(0, 10); }
 const samples = new Set(fs.existsSync(path.join(root, 'public/samples')) ? fs.readdirSync(path.join(root, 'public/samples')) : []);
 
 const NAV = [['/home-alone-scream-ai/', 'Scream'], ['/home-alone-ai-photo/', 'Photo'], ['/home-alone-ai-video/', 'Video'], ['/home-alone-ai-trend/', 'How to'], ['/pricing/', 'Pricing']];
@@ -107,6 +107,13 @@ simple('terms', 'Terms – Home Alone AI', 'Terms of use for Home Alone AI.',
 write('signed-in/index.html', shell({ slug: 'signed-in', title: 'Signed in – Home Alone AI', description: 'Signed in.', body: '<section class="copy" style="padding-top:20px"><h1>You are signed in</h1><p><a class="btn red" href="/">Make your Home Alone video</a></p></section>' }).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"'));
 write('thanks/index.html', shell({ slug: 'thanks', title: 'Thanks – Home Alone AI', description: 'Payment received.', body: '<section class="copy" style="padding-top:20px"><h1>Thanks — your credits are on the way</h1><p>Credits usually appear within a few seconds. <a class="btn red" href="/">Start generating</a></p></section>' }).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"'));
 
+// admin sample maker (noindex, not in sitemap, needs ADMIN_EMAILS)
+write('admin/index.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Samples admin</title>
+<style>body{font:14px system-ui;margin:20px;max-width:1100px}textarea{width:100%;height:90px}td{vertical-align:top;padding:8px;border-top:1px solid #ddd}.out{display:flex;gap:10px;flex-wrap:wrap}.res{width:220px}.res img,.res video,#pimg img{width:220px;border-radius:6px;display:block}button{padding:6px 10px;margin:4px 0}</style></head><body>
+<h2>Samples admin</h2><div id="adm"><p>Credits: <b id="cr">…</b></p>
+<h3>1. Fictional portrait (no real person)</h3><textarea id="prompt">${esc(PORTRAIT.stills)}</textarea><br><button id="mk">Make portrait (2 credits)</button> <span id="pst"></span><div id="pimg"></div>
+<h3>2. Run effects on it</h3><button id="all">Run all</button><table>${Object.entries(EFFECTS).map(([id, e]) => `<tr><td><b>${esc(e.label)}</b><br>${e.kind} · ${e.credits} cr<br><button data-run="${id}" data-kind="${e.kind}" disabled>Run</button> <span class="st"></span></td><td><div class="out"></div></td></tr>`).join('')}</table></div>
+<script src="/admin.js?v=${ver['admin.js']}"></script></body></html>`);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map((u) => `<url><loc>${u}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 write('robots.txt', NOINDEX ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nDisallow: /api/\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 write('404.html', shell({ slug: '404', title: 'Not found – Home Alone AI', description: 'Page not found.', body: '<section class="copy" style="padding-top:20px"><h1>This page isn\'t here.</h1><p><a href="/">Back to Home Alone AI</a></p></section>' }));

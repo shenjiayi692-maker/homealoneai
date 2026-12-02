@@ -1,6 +1,6 @@
 // POST /api/generate { effect, image: dataURL } → { job, kind, credits }
 // Charges credits first (pay-then-generate); refunds if the model call can't even be submitted.
-import { EFFECTS } from '../../lib/effects.js';
+import { effectById, isAdmin } from '../../lib/effects.js';
 import { json, fail, now, rand, currentUser, sameOrigin, isLive } from '../../lib/util.js';
 import { submit, photoInput, photoModel } from '../../lib/fal.js';
 
@@ -12,10 +12,13 @@ export async function onRequestPost({ request, env }) {
   const user = await currentUser(env, request);
   if (!user) return fail('Please sign in first.', 401, 'login');
   let body; try { body = await request.json(); } catch (_) { return fail('Bad request'); }
-  const e = EFFECTS[body.effect];
+  const e = effectById(body.effect);
   if (!e) return fail('Unknown effect');
+  const admin = isAdmin(env, user);
+  if (e.admin && !admin) return fail('Unknown effect');
   const img = String(body.image || '');
-  if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(img)) return fail('Please upload a JPG or PNG photo.');
+  const falUrl = admin && /^https:\/\/([a-z0-9-]+\.)*fal\.media\/[^\s"']+$/.test(img); // admins can reuse a generated portrait
+  if (!e.t2i && !falUrl && !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(img)) return fail('Please upload a JPG or PNG photo.');
   if (img.length > 4_000_000) return fail('Photo is too large.');
 
   const running = await env.APP.prepare("SELECT COUNT(*) AS n FROM jobs WHERE user_id = ? AND status = 'running' AND created_at > ?").bind(user.id, now() - 20 * 60e3).first();
@@ -26,7 +29,7 @@ export async function onRequestPost({ request, env }) {
 
   const id = 'j_' + rand(10);
   let q;
-  try { q = await submit(env, photoModel(env), photoInput(body.effect, img)); }
+  try { q = await submit(env, photoModel(env, body.effect), photoInput(body.effect, img, admin ? body.prompt : undefined)); }
   catch (err) {
     await env.APP.prepare('UPDATE users SET credits = credits + ? WHERE id = ?').bind(e.credits, user.id).run();
     console.log('submit failed', err.message);

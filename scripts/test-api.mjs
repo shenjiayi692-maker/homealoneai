@@ -13,7 +13,9 @@ const D1 = { prepare(sql) { let args = []; const st = { bind(...a) { args = a; r
   async run() { const r = db.prepare(sql).run(...args); return { meta: { changes: Number(r.changes) } }; },
   async first() { return db.prepare(sql).get(...args) || null; } }; return st; } };
 
-const env = { APP: D1, FAL_KEY: 'k', CREEM_API_KEY: 'ck', CREEM_WEBHOOK_SECRET: 'whsec', CREEM_PRODUCT_STARTER: 'prod_s', CREEM_PRODUCT_PRO: 'prod_p', GOOGLE_CLIENT_ID: 'gid', RESEND_API_KEY: 'rk' };
+const kv = new Map();
+const KV = { async put(k, v, o) { kv.set(k, { v, m: o && o.metadata }); }, async getWithMetadata(k) { const e = kv.get(k); return e ? { value: e.v, metadata: e.m } : { value: null, metadata: null }; }, async list({ prefix }) { return { keys: [...kv].filter(([k]) => k.startsWith(prefix)).map(([name, e]) => ({ name, metadata: e.m })) }; } };
+const env = { APP: D1, SAMPLES: KV, ADMIN_EMAILS: 'Admin@Example.com, other@x.io', FAL_KEY: 'k', CREEM_API_KEY: 'ck', CREEM_WEBHOOK_SECRET: 'whsec', CREEM_PRODUCT_STARTER: 'prod_s', CREEM_PRODUCT_PRO: 'prod_p', GOOGLE_CLIENT_ID: 'gid', RESEND_API_KEY: 'rk' };
 const ORIGIN = 'https://homealoneai.app';
 
 // ---- fetch mock ----
@@ -32,8 +34,9 @@ globalThis.fetch = async (url, init = {}) => {
   if ((m = url.match(/requests\/(r\d+)\/status$/))) { const j = fal.jobs[m[1]]; j.polls++; return J({ status: j.polls >= 2 ? 'COMPLETED' : 'IN_PROGRESS' }); }
   if ((m = url.match(/requests\/(r\d+)$/))) { const j = fal.jobs[m[1]]; if (j.fail) return J({ detail: 'nsfw' }, 422);
     return J(j.model.includes('kling') ? { video: { url: `https://v3.fal.media/${m[1]}.mp4` } } : { images: [{ url: `https://v3.fal.media/${m[1]}.png` }] }); }
+  if (/^https:\/\/v3\.fal\.media\//.test(url)) return new Response(new Uint8Array([1, 2, 3, 4]), { headers: { 'content-type': url.endsWith('.mp4') ? 'video/mp4' : 'image/png' } });
   if (url.startsWith('https://oauth2.googleapis.com/tokeninfo')) { const tok = new URL(url).searchParams.get('id_token');
-    return tok === 'good' ? J({ aud: 'gid', email: 'Jia@Example.com', email_verified: 'true' }) : J({ error: 'invalid' }, 400); }
+    return tok === 'good' ? J({ aud: 'gid', email: 'Jia@Example.com', email_verified: 'true' }) : tok === 'admin' ? J({ aud: 'gid', email: 'admin@example.com', email_verified: 'true' }) : J({ error: 'invalid' }, 400); }
   if (url.startsWith('https://api.resend.com/')) { lastEmail = JSON.parse(init.body); return J({ id: 'em' }); }
   if (url.includes('creem.io/v1/customers/billing')) { const b = JSON.parse(init.body); return J({ customer_portal_link: 'https://creem.io/portal/' + b.customer_id }); }
   if (url.includes('creem.io/v1/checkouts')) { const b = JSON.parse(init.body); return J({ id: 'ch_1', checkout_url: 'https://checkout.creem.io/ch_1?p=' + b.product_id + '&u=' + b.metadata.user_id }); }
@@ -42,7 +45,8 @@ globalThis.fetch = async (url, init = {}) => {
 
 const mod = async (p) => import(path.join(root, 'functions/api', p));
 const me = await mod('me.js'), google = await mod('auth/google.js'), email = await mod('auth/email.js'), verify = await mod('auth/verify.js'),
-  gen = await mod('generate.js'), portal = await mod('portal.js'), job = await mod('job.js'), checkout = await mod('checkout.js'), hook = await mod('webhook/creem.js'), logout = await mod('auth/logout.js');
+  gen = await mod('generate.js'), portal = await mod('portal.js'), job = await mod('job.js'), checkout = await mod('checkout.js'), hook = await mod('webhook/creem.js'), logout = await mod('auth/logout.js'), keep = await mod('admin/keep.js'), samples = await mod('samples.js');
+const sampleFile = await import(path.join(root, 'functions/samples/[name].js'));
 
 let failures = 0, n = 0;
 const ok = (cond, name) => { n++; if (!cond) { failures++; console.log('FAIL', name); } else console.log('ok  ', name); };
@@ -140,6 +144,40 @@ const sid0 = sid; sid = 'nope';
 r = await call(job.onRequestGet, req('/api/job?id=' + vj));
 ok(r.res.status === 401, 'job: unknown session → 401');
 sid = sid0;
+
+// non-admin can't use portrait, keep, or a fal URL as input
+r = await call(gen.onRequestPost, req('/api/generate', { method: 'POST', body: { effect: 'portrait' } }));
+ok(r.res.status === 400, 'portrait: non-admin refused');
+r = await call(gen.onRequestPost, req('/api/generate', { method: 'POST', body: { effect: 'scream-photo', image: 'https://v3.fal.media/x.png' } }));
+ok(r.res.status === 400, 'fal URL input: non-admin refused');
+r = await call(keep.onRequestPost, req('/api/admin/keep', { method: 'POST', body: { job: vj } }));
+ok(r.res.status === 404, 'keep: non-admin refused');
+
+// admin: portrait (text-to-image) → effect on that portrait → keep as sample → served publicly
+const userSid = sid;
+r = await call(google.onRequestPost, req('/api/auth/google', { method: 'POST', body: { credential: 'admin' }, cookie: '' }));
+sid = (r.res.headers.get('set-cookie') || '').match(/sid=([0-9a-f]+)/)?.[1];
+db.prepare("UPDATE users SET credits = 50 WHERE email = 'admin@example.com'").run();
+r = await call(me.onRequestGet, req('/api/me'));
+ok(r.j.user.admin === true, 'me: admin flag from ADMIN_EMAILS (case-insensitive)');
+r = await call(gen.onRequestPost, req('/api/generate', { method: 'POST', body: { effect: 'portrait', prompt: 'a fictional woman' } }));
+ok(r.res.status === 200 && fal.submits.at(-1).model === 'fal-ai/nano-banana-2' && !fal.submits.at(-1).input.image_urls && fal.submits.at(-1).input.prompt === 'a fictional woman', 'admin portrait: text-to-image, custom prompt');
+const pj2 = r.j.job; await call(job.onRequestGet, req('/api/job?id=' + pj2)); r = await call(job.onRequestGet, req('/api/job?id=' + pj2));
+const portraitUrl = r.j.url; ok(/^https:\/\/v3\.fal\.media\/.+\.png$/.test(portraitUrl), 'admin portrait: done');
+r = await call(gen.onRequestPost, req('/api/generate', { method: 'POST', body: { effect: 'christmas-still', image: portraitUrl } }));
+ok(r.res.status === 200 && fal.submits.at(-1).input.image_urls[0] === portraitUrl, 'admin: effect runs on the fal-hosted portrait');
+const sj = r.j.job; await call(job.onRequestGet, req('/api/job?id=' + sj)); await call(job.onRequestGet, req('/api/job?id=' + sj));
+r = await call(keep.onRequestPost, req('/api/admin/keep', { method: 'POST', body: { job: sj } }));
+ok(r.j.ok && r.j.bytes === 4, 'keep: result copied to KV');
+r = await call(keep.onRequestPost, req('/api/admin/keep', { method: 'POST', body: { job: pj2 } }));
+ok(r.res.status === 404, 'keep: portrait itself is not a sample');
+r = await call(samples.onRequestGet, req('/api/samples'));
+ok(r.j['christmas-still'] === 'photo' && Object.keys(r.j).length === 1, 'samples list');
+let sres = await sampleFile.onRequestGet({ params: { name: 'christmas-still' }, env });
+ok(sres.status === 200 && sres.headers.get('content-type') === 'image/png' && (await sres.arrayBuffer()).byteLength === 4, 'sample served from KV');
+sres = await sampleFile.onRequestGet({ params: { name: 'nope' }, env });
+ok(sres.status === 404, 'unknown sample 404');
+sid = userSid;
 
 // email link login
 r = await call(email.onRequestPost, req('/api/auth/email', { method: 'POST', body: { email: 'New@Mail.com', back: '/home-alone-ai-video/' }, cookie: '' }));

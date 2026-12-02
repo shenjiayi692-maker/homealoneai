@@ -131,5 +131,15 @@
     }
   }
 
+  // public samples (stored by the admin page) → show them on the effect cards
+  fetch('/api/samples').then((r) => r.json()).then((s) => {
+    document.querySelectorAll('.fx label').forEach((l) => {
+      const id = l.querySelector('input').value; if (!s[id] || l.querySelector('img,video')) return;
+      const m = s[id] === 'video' ? Object.assign(document.createElement('video'), { muted: true, loop: true, autoplay: true, playsInline: true }) : document.createElement('img');
+      m.src = '/samples/' + id; m.alt = l.querySelector('b').textContent + ' example'; if (m.tagName === 'IMG') m.loading = 'lazy'; else m.setAttribute('muted', '');
+      l.insertBefore(m, l.firstChild);
+    });
+  }).catch(() => {});
+
   refresh().then(() => { initGoogle(); after(); if (new URLSearchParams(location.search).get('buy')) open('#dlg-plans'); });
 })();
