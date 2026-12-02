@@ -56,7 +56,8 @@
 - ✅ 12/2 00:15 GSC：域名资源 sc-domain:homealoneai.app 已验证（Cloudflare DNS 手动加 TXT，未授权 Google 访问 Cloudflare），sitemap 已提交、Google 已发现首页。首页"请求编入索引"今日配额已满（与其他站共用）→ **12/2 再请求一次**。
 - ✅ Bing：手动添加 https://homealoneai.app/，用 DNS CNAME 验证（8c2cf971bc37bda9a0d0d265be1f49a2 → verify.bing.com，DNS only），sitemap 已提交（Processing）。未授权 Bing 读取 GSC。
 - ✅ 12/2 10:25 Git 自动部署修复：原因是 GitHub 上的 Cloudflare Workers and Pages 应用只授权了 5 个仓库、没有 homealoneai；Jiayi 已改为 All repositories（以后新仓库无需再加）。
-- 待办：Google OAuth、fal、Creem、Resend 环境变量；www 跳转（低优先）。
+- ✅ 12/2 10:30 GSC 网址检查：首页 + 4 个内页（scream / photo / video / trend）全部"已编入索引"（上线约 10 小时）。
+- 待办：Google OAuth、fal、Creem、Resend 环境变量；外链；www 跳转（低优先）。
 
 ## 上线顺序（今天能做的先做）
 1. Jiayi：Cloudflare 买 homealoneai.app；GitHub 建私有仓库 `homealoneai`，给 Claude 推送权限。
