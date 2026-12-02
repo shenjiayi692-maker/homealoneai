@@ -22,8 +22,8 @@
 | TopAI.tools | https://topai.tools/submit | 付费 $47 起，先不做 |
 | **需要账号的（Jiayi 登录一次后 Claude 代填）** | | |
 | Turbo0 | turbo0.com | ✅ 12/2 已提交免费档，状态 Waiting。免费档要求本站 DR>10 并挂它的徽章，否则大概率不过；付费 $29.9 直接上线——待 Jiayi 决定 |
-| SaaSCity | saascity.io | ⏸ 12/2 填到最后一步：免费池已满。只剩付费 $19.99 起，或在网站挂它的徽章排免费队——待决定 |
-| findly.tools | findly.tools | ⏸ 12/2 看过：免费档必须挂徽章（1 条 dofollow），不挂就 $29。未提交，待决定是否挂徽章 |
+| SaaSCity | saascity.io | ✅ 12/2 23:20 页脚挂徽章（nofollow，必须一直可见）后提交免费编辑池审核，入选会发邮件。侧栏出现两条 Home Alone AI（第一次中途退出留下的），不影响 |
+| findly.tools | findly.tools | ✅ 12/2 23:15 页脚挂徽章后验证通过，已直接发布：https://findly.tools/home-alone-ai（1 条 dofollow，徽章撤掉会下架） |
 | AlternativeTo | alternativeto.net | ✅ 12/2 已提交免费队列（Commercial / Online / 标签 ai-video-generator, ai-photo-editor, image-to-video；替代品 KLING AI、Pika Labs）。官网链接按其规则不带 UTM。没买 $19 加速，排队可能很久 |
 提交时链接用 `https://homealoneai.app/?utm_source=<目录名>`。
 
@@ -48,3 +48,4 @@
 |---|---|---|---|
 | 12/2 | aiai.tools / theaitouse / aiexpert.tools | 见上表 | 待审核 |
 | 12/2 | turbo0 / alternativeto | 见上表 | 待审核 |
+| 12/2 | findly（已上线）/ saascity | 见上表 | findly 上线；saascity 待审核 |

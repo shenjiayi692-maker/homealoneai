@@ -84,7 +84,8 @@
 - ✅ 12/2 18:30 安全修复（提交 c9119c9）：Creem 测试模式下只有管理员能打开结账（否则任何人可用公开测试卡白拿积分、消耗 fal 余额），访客看到"计划即将开放"；样片视频改为滚到才加载（手机首屏只加载 1 个）。npm test 53 项 failures 0。
 - 推广计划见 docs/PROMO.md（目录外链 → 短视频 → Reddit/X），正式收款前先做不依赖付费的渠道。
 - ✅ 12/2 目录外链（明细见 PROMO.md）：已提交 AIAI.Tools、theaitouse、AiExpert、Turbo0（免费档，Waiting）、AlternativeTo（免费队列）。
-  - 卡住待决定：Turbo0 免费档要挂徽章且本站 DR>10，付费 $29.9；SaaSCity 免费池满，$19.99 或挂徽章；Findly 免费要挂徽章，否则 $29。
+  - 12/2 23:20 页脚加了 SaaSCity、Findly 徽章（提交 94679be，**不要删**，删了会被下架）。Findly 已发布，SaaSCity 进免费审核队列。
+  - Turbo0 $29.9：等正式收款后再决定。
   - 跳过：Best AI Brands（付费）、Toolwave（失效）。
 - 待办：Creem 身份认证 → 切正式；Resend（邮箱登录，现在只有 Google 登录）；外链（样片视频可直接发 TikTok/Reddit，链接加 ?utm_source=）。
 
