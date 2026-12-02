@@ -48,6 +48,8 @@ section.copy h2{font-size:26px;margin:34px 0 6px}
 details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:bold}
 footer{margin-top:50px;background:var(--ink);color:#cbbfae;font:13px/1.6 system-ui,sans-serif;padding:24px 0}
 footer a{color:#e9dfcd}
+footer .badges{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+footer .badges img{display:block;height:auto;max-width:100%}
 dialog{border:0;border-radius:12px;padding:24px;max-width:430px;width:92%;font:15px/1.5 system-ui,sans-serif;background:var(--paper)}
 dialog::backdrop{background:rgba(20,10,5,.55)}
 dialog h3{font:700 22px Georgia,serif;margin:0 0 10px}

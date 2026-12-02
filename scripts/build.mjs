@@ -39,7 +39,8 @@ ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</sc
 <header class="top"><div class="wrap"><a class="brand" href="/">Home Alone <span>AI</span></a><nav class="links">${NAV.map(([h, l]) => `<a href="${h}">${l}</a>`).join('')}</nav><div class="acct" id="acct"></div></div></header>
 <main class="wrap">${body}</main>
 <footer><div class="wrap">${BRAND} is an independent fan tool. Not affiliated with, endorsed or sponsored by 20th Century Studios or The Walt Disney Company; "Home Alone" is used only to describe the trend. No film footage, audio or characters are used.<br>
-<a href="/home-alone-ai-trend/">How to do the trend</a> · <a href="/pricing/">Pricing</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="mailto:hello@${new URL(SITE).hostname}">Contact</a></div></footer>
+<a href="/home-alone-ai-trend/">How to do the trend</a> · <a href="/pricing/">Pricing</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="mailto:hello@${new URL(SITE).hostname}">Contact</a>
+<div class="badges"><a href="https://saascity.io" target="_blank" rel="noopener nofollow"><img src="https://saascity.io/badges/featured-dark.svg" alt="Featured on SaaSCity" width="150" height="54" loading="lazy" /></a> <a href="https://findly.tools/home-alone-ai?utm_source=home-alone-ai" target="_blank" rel="noopener noreferrer"><img src="https://findly.tools/badges/findly-tools-badge-light.svg" alt="Featured on Findly.tools" width="175" height="55" loading="lazy" /></a></div></div></footer>
 ${modals()}
 <script src="/app.js?v=${ver['app.js']}" defer></script></body></html>`;
 }
