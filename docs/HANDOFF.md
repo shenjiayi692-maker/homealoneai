@@ -83,6 +83,9 @@
 - **切正式收款（Jiayi 身份认证通过后）**：Creem 关掉测试模式 → 在正式模式重建两个产品（同样设置）和 webhook → Cloudflare 改 CREEM_PRODUCT_STARTER / CREEM_PRODUCT_PRO / CREEM_API_KEY / CREEM_WEBHOOK_SECRET 为正式值、删掉 CREEM_TEST → 重新部署 → 用真卡买一次 Starter 再退款验证。测试订阅可在 Creem 后台取消。
 - ✅ 12/2 18:30 安全修复（提交 c9119c9）：Creem 测试模式下只有管理员能打开结账（否则任何人可用公开测试卡白拿积分、消耗 fal 余额），访客看到"计划即将开放"；样片视频改为滚到才加载（手机首屏只加载 1 个）。npm test 53 项 failures 0。
 - 推广计划见 docs/PROMO.md（目录外链 → 短视频 → Reddit/X），正式收款前先做不依赖付费的渠道。
+- ✅ 12/2 目录外链（明细见 PROMO.md）：已提交 AIAI.Tools、theaitouse、AiExpert、Turbo0（免费档，Waiting）、AlternativeTo（免费队列）。
+  - 卡住待决定：Turbo0 免费档要挂徽章且本站 DR>10，付费 $29.9；SaaSCity 免费池满，$19.99 或挂徽章；Findly 免费要挂徽章，否则 $29。
+  - 跳过：Best AI Brands（付费）、Toolwave（失效）。
 - 待办：Creem 身份认证 → 切正式；Resend（邮箱登录，现在只有 Google 登录）；外链（样片视频可直接发 TikTok/Reddit，链接加 ?utm_source=）。
 
 ## 上线顺序（今天能做的先做）
