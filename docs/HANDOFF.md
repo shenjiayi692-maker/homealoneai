@@ -57,7 +57,15 @@
 - ✅ Bing：手动添加 https://homealoneai.app/，用 DNS CNAME 验证（8c2cf971bc37bda9a0d0d265be1f49a2 → verify.bing.com，DNS only），sitemap 已提交（Processing）。未授权 Bing 读取 GSC。
 - ✅ 12/2 10:25 Git 自动部署修复：原因是 GitHub 上的 Cloudflare Workers and Pages 应用只授权了 5 个仓库、没有 homealoneai；Jiayi 已改为 All repositories（以后新仓库无需再加）。
 - ✅ 12/2 10:30 GSC 网址检查：首页 + 4 个内页（scream / photo / video / trend）全部"已编入索引"（上线约 10 小时）。
-- 待办：Google OAuth、fal、Creem、Resend 环境变量；外链；www 跳转（低优先）。
+- ✅ 12/2 11:00 按《出海网站实操手册》发布检查补齐（提交 dd65246）：
+  - www.homealoneai.app → homealoneai.app 301（Cloudflare 重定向规则，保留路径和参数；www 记录为代理的 192.0.2.1 占位）。
+  - hello@homealoneai.app 邮件转发到 shenjiayi692@gmail.com（Email Routing，MX/SPF/DKIM 已自动加）。
+  - 统计：推广链接带 ?utm_source=xxx 时来源记为 utm:xxx（推广时一律加 utm）。
+  - "能生成"（APP + FAL_KEY）和"能付款"（Creem 三个变量）拆成两个开关：fal 先接好就能跑样片，计划按钮在 Creem 接好前提示"即将开放"。
+  - 订阅用户顶部显示 Manage plan → Creem 客户自助页（取消、换卡、发票），/api/portal；定价页加了"如何取消""结果链接会过期请及时下载"。
+  - npm test 37 项 failures 0；浏览器模拟测过 utm 记录、Manage plan、未开放付款时的提示。
+- 已对照手册但暂不做：免费试用（手册建议当转化实验；先按复盘文章"先付费后生成"，看开始→付费数据再决定是否送 1 次照片特效）。
+- 待办：fal（样片 → public/samples/<特效id>.webp）→ Google OAuth → Creem → Resend；外链。
 
 ## 上线顺序（今天能做的先做）
 1. Jiayi：Cloudflare 买 homealoneai.app；GitHub 建私有仓库 `homealoneai`，给 Claude 推送权限。
