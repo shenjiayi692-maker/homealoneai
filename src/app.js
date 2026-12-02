@@ -131,12 +131,16 @@
     }
   }
 
+  // sample videos are 4–6 MB: load and play only when the card is on screen
+  const lazyVideos = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((en) => { const v = en.target; if (en.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }), { rootMargin: '200px' }) : { observe: (v) => { v.src = v.dataset.src; } };
   // public samples (stored by the admin page) → show them on the effect cards
   fetch('/api/samples').then((r) => r.json()).then((s) => {
     document.querySelectorAll('.fx label').forEach((l) => {
       const id = l.querySelector('input').value; if (!s[id] || l.querySelector('img,video')) return;
       const m = s[id] === 'video' ? Object.assign(document.createElement('video'), { muted: true, loop: true, autoplay: true, playsInline: true }) : document.createElement('img');
-      m.src = '/samples/' + id; m.alt = l.querySelector('b').textContent + ' example'; if (m.tagName === 'IMG') m.loading = 'lazy'; else m.setAttribute('muted', '');
+      m.alt = l.querySelector('b').textContent + ' example';
+      if (m.tagName === 'IMG') { m.loading = 'lazy'; m.src = '/samples/' + id; }
+      else { m.setAttribute('muted', ''); m.preload = 'none'; m.dataset.src = '/samples/' + id; lazyVideos.observe(m); }
       l.insertBefore(m, l.firstChild);
     });
   }).catch(() => {});

@@ -177,6 +177,12 @@ let sres = await sampleFile.onRequestGet({ params: { name: 'christmas-still' }, 
 ok(sres.status === 200 && sres.headers.get('content-type') === 'image/png' && (await sres.arrayBuffer()).byteLength === 4, 'sample served from KV');
 sres = await sampleFile.onRequestGet({ params: { name: 'nope' }, env });
 ok(sres.status === 404, 'unknown sample 404');
+env.CREEM_TEST = '1';
+r = await call(checkout.onRequestPost, req('/api/checkout', { method: 'POST', body: { plan: 'pro' } }));
+ok(r.res.status === 200 && r.j.url.includes('p=prod_p'), 'test mode: admin can still open a checkout');
+r = await call(me.onRequestGet, req('/api/me'));
+ok(r.j.config.pay === true, 'test mode: admin sees plans');
+delete env.CREEM_TEST;
 sid = userSid;
 
 // email link login
@@ -187,6 +193,14 @@ let v = await verify.onRequestGet({ request: new Request(link), env });
 ok(v.status === 302 && v.headers.get('location') === ORIGIN + '/home-alone-ai-video/' && /sid=/.test(v.headers.get('set-cookie')), 'email: verify signs in and returns to page');
 v = await verify.onRequestGet({ request: new Request(link), env });
 ok(v.headers.get('location').includes('login=expired'), 'email: link is one-time');
+
+// Creem test mode: visitors can't open a checkout (test cards = free credits), admins can
+env.CREEM_TEST = '1';
+r = await call(checkout.onRequestPost, req('/api/checkout', { method: 'POST', body: { plan: 'starter' } }));
+ok(r.res.status === 503, 'test mode: visitor checkout blocked');
+r = await call(me.onRequestGet, req('/api/me'));
+ok(r.j.config.pay === false, 'test mode: visitor sees plans closed');
+delete env.CREEM_TEST;
 
 // fal set but Creem not yet → generation works, plans closed
 const ck = env.CREEM_API_KEY; delete env.CREEM_API_KEY;

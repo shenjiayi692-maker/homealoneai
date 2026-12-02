@@ -1,5 +1,5 @@
 // POST /api/checkout { plan } → { url } (Creem hosted checkout). Credits are granted by the webhook, not here.
-import { PLANS } from '../../lib/effects.js';
+import { PLANS, isAdmin } from '../../lib/effects.js';
 import { json, fail, currentUser, sameOrigin } from '../../lib/util.js';
 
 export const creemBase = (env) => (env.CREEM_TEST === '1' ? 'https://test-api.creem.io' : 'https://api.creem.io');
@@ -8,6 +8,7 @@ export async function onRequestPost({ request, env }) {
   if (!sameOrigin(request)) return fail('Bad origin', 403);
   const user = await currentUser(env, request);
   if (!user) return fail('Please sign in first.', 401, 'login');
+  if (env.CREEM_TEST === '1' && !isAdmin(env, user)) return fail('Plans open in the next few days. We will email you when they are live.', 503);
   let body; try { body = await request.json(); } catch (_) { return fail('Bad request'); }
   const plan = PLANS[body.plan];
   const product = plan && env[plan.envProduct];
