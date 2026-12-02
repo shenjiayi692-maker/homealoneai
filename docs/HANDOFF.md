@@ -81,6 +81,8 @@
   - Cloudflare 变量：CREEM_PRODUCT_STARTER、CREEM_PRODUCT_PRO、CREEM_TEST=1（文本）；CREEM_API_KEY、CREEM_WEBHOOK_SECRET（Secret，Jiayi 粘贴）。
   - 实测：Jiayi 用测试卡买 Starter → 积分 52→152，payments 表只有 1 行（tran_5clrstvJcGh3LlOZzSxACn，两个事件没重复加）→ /api/portal 返回 creem.io 自助页。
 - **切正式收款（Jiayi 身份认证通过后）**：Creem 关掉测试模式 → 在正式模式重建两个产品（同样设置）和 webhook → Cloudflare 改 CREEM_PRODUCT_STARTER / CREEM_PRODUCT_PRO / CREEM_API_KEY / CREEM_WEBHOOK_SECRET 为正式值、删掉 CREEM_TEST → 重新部署 → 用真卡买一次 Starter 再退款验证。测试订阅可在 Creem 后台取消。
+- ✅ 12/2 18:30 安全修复（提交 c9119c9）：Creem 测试模式下只有管理员能打开结账（否则任何人可用公开测试卡白拿积分、消耗 fal 余额），访客看到"计划即将开放"；样片视频改为滚到才加载（手机首屏只加载 1 个）。npm test 53 项 failures 0。
+- 推广计划见 docs/PROMO.md（目录外链 → 短视频 → Reddit/X），正式收款前先做不依赖付费的渠道。
 - 待办：Creem 身份认证 → 切正式；Resend（邮箱登录，现在只有 Google 登录）；外链（样片视频可直接发 TikTok/Reddit，链接加 ?utm_source=）。
 
 ## 上线顺序（今天能做的先做）
