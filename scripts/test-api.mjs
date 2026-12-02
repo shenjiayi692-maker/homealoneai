@@ -35,13 +35,14 @@ globalThis.fetch = async (url, init = {}) => {
   if (url.startsWith('https://oauth2.googleapis.com/tokeninfo')) { const tok = new URL(url).searchParams.get('id_token');
     return tok === 'good' ? J({ aud: 'gid', email: 'Jia@Example.com', email_verified: 'true' }) : J({ error: 'invalid' }, 400); }
   if (url.startsWith('https://api.resend.com/')) { lastEmail = JSON.parse(init.body); return J({ id: 'em' }); }
+  if (url.includes('creem.io/v1/customers/billing')) { const b = JSON.parse(init.body); return J({ customer_portal_link: 'https://creem.io/portal/' + b.customer_id }); }
   if (url.includes('creem.io/v1/checkouts')) { const b = JSON.parse(init.body); return J({ id: 'ch_1', checkout_url: 'https://checkout.creem.io/ch_1?p=' + b.product_id + '&u=' + b.metadata.user_id }); }
   throw new Error('unexpected fetch ' + url);
 };
 
 const mod = async (p) => import(path.join(root, 'functions/api', p));
 const me = await mod('me.js'), google = await mod('auth/google.js'), email = await mod('auth/email.js'), verify = await mod('auth/verify.js'),
-  gen = await mod('generate.js'), job = await mod('job.js'), checkout = await mod('checkout.js'), hook = await mod('webhook/creem.js'), logout = await mod('auth/logout.js');
+  gen = await mod('generate.js'), portal = await mod('portal.js'), job = await mod('job.js'), checkout = await mod('checkout.js'), hook = await mod('webhook/creem.js'), logout = await mod('auth/logout.js');
 
 let failures = 0, n = 0;
 const ok = (cond, name) => { n++; if (!cond) { failures++; console.log('FAIL', name); } else console.log('ok  ', name); };
@@ -94,6 +95,11 @@ const sp2 = sp.replace('tran_1', 'tran_2').replace('prod_s"', 'prod_p"').replace
 r = await call(hook.onRequestPost, req('/api/webhook/creem', { method: 'POST', body: sp2, origin: '', headers: { 'creem-signature': sign(sp2) } }));
 ok(r.j.outcome === 'granted 220' && credits() === 320, 'webhook: renewal (pro) found by customer id, +220');
 
+r = await call(me.onRequestGet, req('/api/me'));
+ok(r.j.user.plan === true && r.j.config.pay === true, 'me: plan flag after payment');
+r = await call(portal.onRequestPost, req('/api/portal', { method: 'POST', body: {} }));
+ok(r.j.url === 'https://creem.io/portal/cust_1', 'portal: Creem customer portal link');
+
 // photo effect
 r = await call(gen.onRequestPost, req('/api/generate', { method: 'POST', body: { effect: 'scream-photo', image: IMG } }));
 ok(r.res.status === 200 && r.j.kind === 'photo' && r.j.credits === 318, 'generate photo: charged 2');
@@ -143,6 +149,14 @@ let v = await verify.onRequestGet({ request: new Request(link), env });
 ok(v.status === 302 && v.headers.get('location') === ORIGIN + '/home-alone-ai-video/' && /sid=/.test(v.headers.get('set-cookie')), 'email: verify signs in and returns to page');
 v = await verify.onRequestGet({ request: new Request(link), env });
 ok(v.headers.get('location').includes('login=expired'), 'email: link is one-time');
+
+// fal set but Creem not yet → generation works, plans closed
+const ck = env.CREEM_API_KEY; delete env.CREEM_API_KEY;
+r = await call(me.onRequestGet, req('/api/me'));
+ok(r.j.config.live === true && r.j.config.pay === false, 'fal only: live, plans closed');
+r = await call(checkout.onRequestPost, req('/api/checkout', { method: 'POST', body: { plan: 'starter' } }));
+ok(r.res.status === 503, 'fal only: checkout closed');
+env.CREEM_API_KEY = ck;
 
 // not live → generate closed, sign-in still works
 const live = env.FAL_KEY; delete env.FAL_KEY;

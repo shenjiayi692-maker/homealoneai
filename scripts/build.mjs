@@ -87,7 +87,9 @@ ${p.sections.map(([h, t]) => `<h2>${esc(h)}</h2><p>${esc(t)}</p>`).join('')}
 
 const simple = (slug, title, description, html) => { write(slug + '/index.html', shell({ slug, title, description, body: `<section class="copy" style="padding-top:20px">${html}</section>` })); sitemap.push(url(slug)); };
 simple('pricing', 'Pricing – Home Alone AI', 'Home Alone AI plans: Starter $9.90/month (100 credits) and Pro $19.90/month (220 credits). Photo effects 2 credits, videos 10 credits.',
-  `<h1>Pricing</h1><p class="lead">Photo effects use 2 credits, video effects 10. Credits roll over while your plan is active. Failed generations are refunded automatically. Cancel anytime from the link in your receipt email.</p>${plansHtml(false)}
+  `<h1>Pricing</h1><p class="lead">Photo effects use 2 credits, video effects 10. Credits roll over while your plan is active. Failed generations are refunded automatically. </p>${plansHtml(false)}
+<h2>Cancelling</h2><p>Sign in and click <b>Manage plan</b> at the top of any page to cancel, change your card or download invoices (the link in your receipt email works too). You keep your credits until the end of the paid month.</p>
+<h2>How long are results kept?</h2><p>Download your photo or video right after it is made. Result links are hosted by our AI provider and can expire after a few days; we do not keep a copy.</p>
 <h2>Why isn't it free?</h2><p>Each video runs a paid AI video model (about 5 seconds of Kling video plus an image step). Plans keep the price per video well under what the models cost on their own sites.</p>`);
 simple('privacy', 'Privacy – Home Alone AI', 'How Home Alone AI handles your photos and account data.',
   `<h1>Privacy</h1><p>Last updated: ${new Date().toISOString().slice(0, 10)}</p>

@@ -20,20 +20,25 @@
   });
 
   // referrer as traffic source (domain only)
-  let src = ''; try { src = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : 'direct'; if (src === location.hostname) src = 'internal'; } catch (_) { /* ignore */ }
+  // traffic source: utm_source on promo links wins (e.g. ?utm_source=reddit), else the referrer's domain
+  let src = ''; try { const u = new URLSearchParams(location.search).get('utm_source'); src = u ? 'utm:' + u : document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : 'direct'; if (src === location.hostname) src = 'internal'; } catch (_) { /* ignore */ }
   ev('view', src);
 
   function renderAcct() {
     const a = $('#acct'); if (!a) return;
-    if (me) a.innerHTML = `<span>${me.credits} credits</span> <button class="btn ghost" data-plan-open>Top up</button> <button class="btn ghost" data-logout>Sign out</button>`;
+    if (me) a.innerHTML = `<span>${me.credits} credits</span> ${me.plan ? '<button class="btn ghost" data-portal>Manage plan</button>' : '<button class="btn ghost" data-plan-open>Get credits</button>'} <button class="btn ghost" data-logout>Sign out</button>`;
     else a.innerHTML = '<button class="btn ghost" data-login>Sign in</button>';
     const n = $('#credits-note');
     if (n) n.textContent = !cfg.live ? 'Generation opens very soon — sign in and we\'ll email you.' : me ? `You have ${me.credits} credits.` : 'Sign in, pick a plan, generate. Failed runs are refunded.';
   }
-  document.addEventListener('click', (e) => { if (e.target.matches('[data-plan-open]')) open('#dlg-plans'); });
+  document.addEventListener('click', async (e) => {
+    if (e.target.matches('[data-plan-open]')) open('#dlg-plans');
+    if (e.target.matches('[data-portal]')) { e.target.disabled = true; try { location.href = (await api('/api/portal', {})).url; } catch (err) { e.target.disabled = false; alert(err.message); } }
+  });
 
   async function buy(plan, btn) {
     if (!me) { sessionStorage.setItem('after-login', 'plans'); return open('#dlg-login'); }
+    if (!cfg.pay) return alert('Plans open in the next few days. You are signed in — we will email you when they are live.');
     btn.disabled = true; ev('checkout', plan);
     try { const j = await api('/api/checkout', { plan }); location.href = j.url; }
     catch (err) { btn.disabled = false; alert(err.message); }
@@ -102,7 +107,7 @@
       me.credits = j.credits; renderAcct();
       await poll(j.job, j.kind);
     } catch (err) {
-      if (err.code === 'credits') { status.textContent = ''; open('#dlg-plans'); }
+      if (err.code === 'credits') { status.textContent = cfg.pay ? '' : 'Plans open in the next few days — we will email you when they are live.'; if (cfg.pay) open('#dlg-plans'); }
       else status.innerHTML = `<span class="err">${err.message}</span>`;
     } finally { go.disabled = false; }
   }
