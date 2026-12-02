@@ -65,7 +65,9 @@
   - 订阅用户顶部显示 Manage plan → Creem 客户自助页（取消、换卡、发票），/api/portal；定价页加了"如何取消""结果链接会过期请及时下载"。
   - npm test 37 项 failures 0；浏览器模拟测过 utm 记录、Manage plan、未开放付款时的提示。
 - 已对照手册但暂不做：免费试用（手册建议当转化实验；先按复盘文章"先付费后生成"，看开始→付费数据再决定是否送 1 次照片特效）。
-- 待办：fal（样片 → public/samples/<特效id>.webp）→ Google OAuth → Creem → Resend；外链。
+- ✅ 12/2 12:40 fal：Jiayi 注册 fal.ai（shenjiayi692@gmail.com，用途选 Build with API）、充值、建 key；Cloudflare Secret FAL_KEY 已加，重新部署后 /api/me live=true。
+- ✅ 12/2 13:00 Google 登录：Google Cloud 新项目 homealoneai；Google Auth Platform 品牌信息（应用名 Home Alone AI，首页/隐私/条款链接，授权域 homealoneai.app，未上传 logo——上传会触发审核），受众 External，已发布为 In production（只用基础登录信息，无需审核）；Web 客户端 "homealoneai web"，JS 来源 https://homealoneai.app；Cloudflare 文本变量 GOOGLE_CLIENT_ID 已加并重新部署，登录弹窗里 Google 按钮正常显示。客户端密钥没用到（浏览器端登录不需要），未保存。
+- 待办：样片（需登录 + 积分：Creem 接好前可在 D1 给 Jiayi 账号手动加测试积分）→ Creem → Resend；外链。
 
 ## 上线顺序（今天能做的先做）
 1. Jiayi：Cloudflare 买 homealoneai.app；GitHub 建私有仓库 `homealoneai`，给 Claude 推送权限。
