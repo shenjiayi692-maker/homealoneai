@@ -67,7 +67,14 @@
 - 已对照手册但暂不做：免费试用（手册建议当转化实验；先按复盘文章"先付费后生成"，看开始→付费数据再决定是否送 1 次照片特效）。
 - ✅ 12/2 12:40 fal：Jiayi 注册 fal.ai（shenjiayi692@gmail.com，用途选 Build with API）、充值、建 key；Cloudflare Secret FAL_KEY 已加，重新部署后 /api/me live=true。
 - ✅ 12/2 13:00 Google 登录：Google Cloud 新项目 homealoneai；Google Auth Platform 品牌信息（应用名 Home Alone AI，首页/隐私/条款链接，授权域 homealoneai.app，未上传 logo——上传会触发审核），受众 External，已发布为 In production（只用基础登录信息，无需审核）；Web 客户端 "homealoneai web"，JS 来源 https://homealoneai.app；Cloudflare 文本变量 GOOGLE_CLIENT_ID 已加并重新部署，登录弹窗里 Google 按钮正常显示。客户端密钥没用到（浏览器端登录不需要），未保存。
-- 待办：样片（需登录 + 积分：Creem 接好前可在 D1 给 Jiayi 账号手动加测试积分）→ Creem → Resend；外链。
+- ✅ 12/2 16:30 样片上线（提交 2a18a07、00c7bdd）：
+  - 新增样片后台 https://homealoneai.app/admin/（noindex，只有 ADMIN_EMAILS 里的账号能用；Cloudflare 文本变量 ADMIN_EMAILS=shenjiayi692@gmail.com）：①文字生成虚构人像（fal-ai/nano-banana-2，不用真人脸）②用该人像跑 6 个特效 ③满意的点"Use as sample"→ 服务端把结果拷进 KV（命名空间 homealone-samples，绑定 SAMPLES），公开地址 /samples/<特效id>，首页和内页卡片自动显示（/api/samples）。
+  - 第一次真实调用全部成功：人像约 20 秒，照片特效约 20 秒，视频约 1.5–2 分钟；脸一致、动作对。6 个样片已存：scream-video、scream-photo、christmas-still、trap-photo、trap-video、nyc-video。
+  - 纽约视频第一版背景出现真实商店招牌（FAO Schwarz）→ 所有提示词加"不出现可读文字/招牌/logo/品牌名"，重跑后干净。
+  - 测试积分：D1 里手动给 shenjiayi692@gmail.com 设 100 积分（测试用掉 48，剩 52）。
+  - npm test 49 项 failures 0（新增：非管理员不能用人像/拷样片/传 fal 链接，样片存取与列表）。
+- 已知待优化：3 个样片视频各 4–6 MB，首页自动播放，手机流量下偏重（后续可转小 mp4 或只在滚到时加载）。
+- 待办：Creem → Resend；外链（样片视频可直接发 TikTok/Reddit，链接加 ?utm_source=）。
 
 ## 上线顺序（今天能做的先做）
 1. Jiayi：Cloudflare 买 homealoneai.app；GitHub 建私有仓库 `homealoneai`，给 Claude 推送权限。
