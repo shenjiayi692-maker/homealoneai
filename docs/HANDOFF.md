@@ -74,7 +74,14 @@
   - 测试积分：D1 里手动给 shenjiayi692@gmail.com 设 100 积分（测试用掉 48，剩 52）。
   - npm test 49 项 failures 0（新增：非管理员不能用人像/拷样片/传 fal 链接，样片存取与列表）。
 - 已知待优化：3 个样片视频各 4–6 MB，首页自动播放，手机流量下偏重（后续可转小 mp4 或只在滚到时加载）。
-- 待办：Creem → Resend；外链（样片视频可直接发 TikTok/Reddit，链接加 ?utm_source=）。
+- ✅ 12/2 18:05 Creem（测试模式）跑通：
+  - Jiayi 注册 Creem（商店 Home Alone AI），看了 GenAI 销售要求视频；身份认证（证件+自拍）**还没做**，所以目前只有测试模式。
+  - 测试产品：Starter prod_2fvzaRkKyESKjXxao5n9Tj（$9.90/月，到手约 $9.11）、Pro prod_78OKc8rJ26G2goaF07bD5r（$19.90/月，约 $18.72）；订阅模板、税类 SaaS（税另加）、返回页 /thanks/、关掉了弃单挽回邮件（营销邮件需同意 + 多收 5%）。
+  - Webhook "homealoneai credits" → https://homealoneai.app/api/webhook/creem（全部事件，代码只处理 checkout.completed / subscription.paid）。
+  - Cloudflare 变量：CREEM_PRODUCT_STARTER、CREEM_PRODUCT_PRO、CREEM_TEST=1（文本）；CREEM_API_KEY、CREEM_WEBHOOK_SECRET（Secret，Jiayi 粘贴）。
+  - 实测：Jiayi 用测试卡买 Starter → 积分 52→152，payments 表只有 1 行（tran_5clrstvJcGh3LlOZzSxACn，两个事件没重复加）→ /api/portal 返回 creem.io 自助页。
+- **切正式收款（Jiayi 身份认证通过后）**：Creem 关掉测试模式 → 在正式模式重建两个产品（同样设置）和 webhook → Cloudflare 改 CREEM_PRODUCT_STARTER / CREEM_PRODUCT_PRO / CREEM_API_KEY / CREEM_WEBHOOK_SECRET 为正式值、删掉 CREEM_TEST → 重新部署 → 用真卡买一次 Starter 再退款验证。测试订阅可在 Creem 后台取消。
+- 待办：Creem 身份认证 → 切正式；Resend（邮箱登录，现在只有 Google 登录）；外链（样片视频可直接发 TikTok/Reddit，链接加 ?utm_source=）。
 
 ## 上线顺序（今天能做的先做）
 1. Jiayi：Cloudflare 买 homealoneai.app；GitHub 建私有仓库 `homealoneai`，给 Claude 推送权限。
