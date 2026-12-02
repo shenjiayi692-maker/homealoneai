@@ -55,7 +55,7 @@
 - ⚠️ Git 自动部署没触发：Cloudflare 显示"项目与 Git 账户断开"，push fbdccb9 后没有新部署。当前线上是手动"重试部署"的 41c7b4a（功能代码完整，只差这条文档提交）。修法：GitHub → Settings → Applications → Cloudflare Workers and Pages → Configure → 仓库权限加上 homealoneai（需 Jiayi 本人操作）。修好前每次改代码要在 Cloudflare 手动重新部署。
 - ✅ 12/2 00:15 GSC：域名资源 sc-domain:homealoneai.app 已验证（Cloudflare DNS 手动加 TXT，未授权 Google 访问 Cloudflare），sitemap 已提交、Google 已发现首页。首页"请求编入索引"今日配额已满（与其他站共用）→ **12/2 再请求一次**。
 - ✅ Bing：手动添加 https://homealoneai.app/，用 DNS CNAME 验证（8c2cf971bc37bda9a0d0d265be1f49a2 → verify.bing.com，DNS only），sitemap 已提交（Processing）。未授权 Bing 读取 GSC。
-- ⏳ Git 自动部署：GitHub → Settings → Applications → Cloudflare Workers and Pages → Configure 需要 Jiayi 本人邮件验证（sudo 模式）后才能查看/修改仓库权限。
+- ✅ 12/2 10:25 Git 自动部署修复：原因是 GitHub 上的 Cloudflare Workers and Pages 应用只授权了 5 个仓库、没有 homealoneai；Jiayi 已改为 All repositories（以后新仓库无需再加）。
 - 待办：Google OAuth、fal、Creem、Resend 环境变量；www 跳转（低优先）。
 
 ## 上线顺序（今天能做的先做）
