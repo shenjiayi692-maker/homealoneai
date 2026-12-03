@@ -31,7 +31,10 @@
 - 账号：已有闲置的 TikTok/YouTube 号可用（YouTube 用 Jiayi Builds Tools 前先确认当前频道）。
 - 发法：每条只放一个样片，前 1 秒就是尖叫画面；文字条 "POV: you did the Home Alone AI trend" ；结尾帧 "homealoneai.app"。
 - 文案：`Did the Home Alone AI trend with one selfie 😱🎄 Link in bio — homealoneai.app #homealone #homealoneai #aitrend #christmas #aivideo`
-- 简介链接：`https://homealoneai.app/?utm_source=tiktok`（Reels 用 instagram，Shorts 用 youtube）。
+- 简介链接：TikTok 号目前放不了链接（个人号未满 1000 粉），文案改用 "search homealoneai.app"。Reels/Shorts 若能放链接用 `?utm_source=instagram` / `youtube`。
+- 账号：TikTok 旧的无关视频已全部设为仅自己可见；10/13–17 六条被标为商业内容，只能在手机 App 里改。
+- 每条都开「AI-generated content」+「Disclose post content → Your brand」。
+- 素材：样片在后台 KV，下载方法：在 homealoneai.app 任意页面的控制台 fetch('/samples/<特效id>') 存成 mp4（TikTok 网页上传要 Jiayi 自己选文件）。
 
 ## 3. Reddit（要先有 karma，按哥飞 Reddit 经验：别直接打广告）
 - 适合版块：r/aivideo、r/HomeAlone、r/StableDiffusion（周展示帖）、r/SideProject（讲做站过程）。先看各版规则，带 "made with AI" 标注。
@@ -49,3 +52,4 @@
 | 12/2 | aiai.tools / theaitouse / aiexpert.tools | 见上表 | 待审核 |
 | 12/2 | turbo0 / alternativeto | 见上表 | 待审核 |
 | 12/2 | findly（已上线）/ saascity | 见上表 | findly 上线；saascity 待审核 |
+| 12/3 11:00 | TikTok #1 尖叫视频 | 文案 "Did the Home Alone AI trend with one selfie… search homealoneai.app" + #homealone #homealoneai #christmas #aitrend #aivideo | 审核中 |
