@@ -36,6 +36,15 @@
 - 每条都开「AI-generated content」+「Disclose post content → Your brand」。
 - 素材：样片在后台 KV，下载方法：在 homealoneai.app 任意页面的控制台 fetch('/samples/<特效id>') 存成 mp4。上传流程（12/3 跑通）：Jiayi 的「下载」文件夹已连接 → stage 到容器 → ffmpeg 压到 3.8MB 以下放 /home/claude → claude-in-chrome file_upload 到 TikTok Studio → 填文案、开 AI 标签和 Your brand → Schedule（北京时间 09:00 = 美东前一晚 20:00）。等 Content check 完成再点 Schedule，否则弹出"Post now"确认框（会不会立刻发不确定，别点）。
 
+
+### 即梦做宣传视频（12/3 定下）
+- 网站本身的生成继续用 fal；即梦会员只用来做 TikTok 宣传片（会员下载无水印、720p、带声音）。
+- 结构：自拍 1.3 秒（字：POV: AI put me in / a 1990 Christmas movie + "my selfie"）→ 即梦视频 ~5 秒（同一人，用自拍做「用作参考图」+ @图片1 保持五官）→ 最后 1.2 秒 "search homealoneai.app"。剪辑脚本 build_clip.sh（Poppins Bold 白字黑边）。
+- 成本：自拍图 Seedream 5.0 Pro 8 积分/张（12/3 下午起不再免费，生成数量调成 1 张）；视频 Seedance 2.0 mini 5 秒 30 积分。12/3 晚余额约 669。
+- 文案不要写 "one selfie turned into this"（不是网站做的），用 "The Home Alone AI trend 😱 Want your own face in it? Search homealoneai.app"。
+- 7 条计划（12/6–12/12）：①非裔女生布楼梯陷阱（已提交生成）②60 岁白胡子大叔半夜一个人吃大桶冰淇淋看老电视 ③亚裔女生 90 年代浴室拍须后水尖叫（先拿起须后水瓶交代前因）④拉丁裔男生坐雪橇滑下楼梯 ⑤红发女士掀开百叶窗偷看门外两个贼，回头坏笑 ⑥印度裔男生在爸妈大床上蹦跳、枕头乱飞 ⑦50 岁女士 1992 纽约雪夜大圣诞树下拎购物袋转圈。
+- TikTok 账号 12/3 改为 @homealoneai.app（名字 Home Alone AI、简介、头像都已换；30 天内用户名不能再改，名字 12/10 后才能改）。
+
 ## 3. Reddit（要先有 karma，按哥飞 Reddit 经验：别直接打广告）
 - 适合版块：r/aivideo、r/HomeAlone、r/StableDiffusion（周展示帖）、r/SideProject（讲做站过程）。先看各版规则，带 "made with AI" 标注。
 - r/aivideo 草稿：
