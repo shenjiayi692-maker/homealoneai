@@ -43,6 +43,15 @@
 - 成本：自拍图 Seedream 5.0 Pro 8 积分/张（12/3 下午起不再免费，生成数量调成 1 张）；视频 Seedance 2.0 mini 5 秒 30 积分。12/3 晚余额约 669。
 - 文案不要写 "one selfie turned into this"（不是网站做的），用 "The Home Alone AI trend 😱 Want your own face in it? Search homealoneai.app"。
 - 7 条计划（12/6–12/12）：①非裔女生布楼梯陷阱（已提交生成）②60 岁白胡子大叔半夜一个人吃大桶冰淇淋看老电视 ③亚裔女生 90 年代浴室拍须后水尖叫（先拿起须后水瓶交代前因）④拉丁裔男生坐雪橇滑下楼梯 ⑤红发女士掀开百叶窗偷看门外两个贼，回头坏笑 ⑥印度裔男生在爸妈大床上蹦跳、枕头乱飞 ⑦50 岁女士 1992 纽约雪夜大圣诞树下拎购物袋转圈。
+- 12/3 晚 7 条成片完成（homealoneai-tiktok-1…7.mp4，Jiayi「下载/homealoneai-batch1」原素材 s1–7.png、v1–7.mp4），排期与文案（统一后缀 "Want your own face in a 90s Christmas movie? Search homealoneai.app" + #homealone #homealoneai #christmas #aitrend #aivideo，开 AI 标签 + Your brand，关 Content check lite）：
+  - 12/6 09:00 #1 布陷阱 "Setting the traps like it's 1990 🎄"（上传、文案、时间、标签都填好，点 Schedule 时连接断了，需确认）
+  - 12/7 #2 大叔吃冰淇淋 "Dad's favorite Christmas movie is now starring him 🍨"
+  - 12/8 #3 须后水尖叫 "The aftershave scream, but it's me 😱"
+  - 12/9 #4 雪橇滑楼梯 "Sledding down the stairs like it's 1990 🛷"
+  - 12/10 #5 窗边盯贼 "Nobody is getting into this house 🏠"
+  - 12/11 #6 床上蹦 "When the whole family leaves for Christmas 🛏️"
+  - 12/12 #7 纽约雪夜 "Christmas 1992 in New York 🗽"
+- 即梦 12/3 晚余额约 433 积分。
 - TikTok 账号 12/3 改为 @homealoneai.app（名字 Home Alone AI、简介、头像都已换；30 天内用户名不能再改，名字 12/10 后才能改）。
 
 ## 3. Reddit（要先有 karma，按哥飞 Reddit 经验：别直接打广告）

@@ -2,11 +2,11 @@
 # build_clip.sh SELFIE.png SCENE.mp4 OUT.mp4 "HOOK LINE 1" "HOOK LINE 2"
 # Selfie intro (1.3 s) -> scene clip with hook caption -> last 1.2 s adds "search homealoneai.app".
 set -euo pipefail
-SELFIE="$1"; SCENE="$2"; OUT="$3"; L1="$4"; L2="$5"
+SELFIE="$1"; SCENE="$2"; OUT="$3"; L1="$4"; L2="$5"; SL="${6:-my selfie}"
 FONT=/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf
 TMP=$(mktemp -d)
 printf '%s' "$L1" > "$TMP/l1.txt"; printf '%s' "$L2" > "$TMP/l2.txt"
-printf '%s' "my selfie" > "$TMP/s.txt"; printf '%s' "search homealoneai.app" > "$TMP/end.txt"
+printf "%s" "$SL" > "$TMP/s.txt"; printf '%s' "search homealoneai.app" > "$TMP/end.txt"
 DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$SCENE")
 txt() { # file y size
   echo "drawtext=fontfile=$FONT:textfile=$1:fontsize=$3:fontcolor=white:borderw=5:bordercolor=black:x=(w-text_w)/2:y=$2"
