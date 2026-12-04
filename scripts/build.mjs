@@ -29,7 +29,7 @@ const NAV = [['/home-alone-scream-ai/', 'Scream'], ['/home-alone-ai-photo/', 'Ph
 const url = (slug) => `${SITE}/${slug ? slug + '/' : ''}`;
 
 function shell({ slug, title, description, body, jsonld = [] }) {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="p:domain_verify" content="302f38a8eeb139ddd6c173d700ffd620">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url(slug)}">${NOINDEX ? '<meta name="robots" content="noindex">' : ''}
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url(slug)}"><meta property="og:image" content="${SITE}/og.png"><meta name="twitter:card" content="summary_large_image">
