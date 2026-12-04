@@ -55,6 +55,12 @@
 - 即梦 12/3 晚余额约 433 积分（约够再做 10 条，12/13 起的素材）。
 - TikTok 账号 12/3 改为 @homealoneai.app（名字 Home Alone AI、简介、头像都已换；30 天内用户名不能再改，名字 12/10 后才能改）。
 
+
+### 其他视频平台（12/4 开号）
+- YouTube：新频道 Home Alone AI（@homealoneaiapp，挂在 shenjiayi692 的 Google 账号下，和 Jiayi Builds Tools / China Care Explained 分开），头像、简介、链接 homealoneai.app/?utm_source=youtube 已设。
+- Pinterest：商业号 pinterest.com/homealoneai，名字/简介/头像/网站（?utm_source=pinterest）已设；网站已 claim（build.mjs 里 p:domain_verify meta，不要删）。以后 IG 建好可在 Pinterest「Link to Pinterest → Instagram」自动同步。
+- Instagram：新号 homealoneai.app（邮箱 hello@homealoneai.app），等 Jiayi 填密码/生日/验证码完成注册。网页端原登录的 china.care_ 已退出（号没动）。
+
 ## 3. Reddit（要先有 karma，按哥飞 Reddit 经验：别直接打广告）
 - 适合版块：r/aivideo、r/HomeAlone、r/StableDiffusion（周展示帖）、r/SideProject（讲做站过程）。先看各版规则，带 "made with AI" 标注。
 - r/aivideo 草稿：
