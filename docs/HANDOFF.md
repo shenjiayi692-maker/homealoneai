@@ -33,6 +33,8 @@
 | CREEM_API_KEY | Creem → Developers → API key（测试期可用测试 key + `CREEM_TEST=1`）|
 | CREEM_WEBHOOK_SECRET | Creem → Developers → Webhooks，地址 `https://homealoneai.app/api/webhook/creem` |
 | CREEM_PRODUCT_STARTER / CREEM_PRODUCT_PRO | 两个月付订阅产品的 prod_ ID |
+| CREEM_PRODUCT_PACK | Holiday pack 一次性产品（$4.99 / 30 积分，Creem 建成 one-time，不是订阅）；不填时该卡片点了提示"暂未开放" |
+| 可选 FREE_DAILY_CAP | 新账号送 2 积分（首张照片免费）的每日上限（UTC 天），默认 150，0 = 关闭；计数在 D1 表 free_grants |
 | GOOGLE_CLIENT_ID | Google Cloud → OAuth 客户端（Web），授权 JS 来源 `https://homealoneai.app` |
 | RESEND_API_KEY / MAIL_FROM | Resend，验证域名后，例如 `Home Alone AI <hello@homealoneai.app>` |
 | 绑定 APP | D1 库 homealone（先在控制台执行 schema.sql）|

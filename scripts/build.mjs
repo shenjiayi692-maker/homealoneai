@@ -51,12 +51,12 @@ function modals() {
   return `<dialog id="dlg-login"><button class="x" data-close>&times;</button><h3>Sign in to generate</h3>
 <div id="gbtn"></div><div class="or">or get a sign-in link by email</div>
 <form id="email-form"><input type="email" name="email" required placeholder="you@example.com" autocomplete="email"><button class="btn red" style="width:100%">Email me a link</button></form><p id="email-msg"></p></dialog>
-<dialog id="dlg-plans"><button class="x" data-close>&times;</button><h3>Pick a plan</h3><p>Generation runs on paid AI models, so it needs credits. Cancel anytime.</p>${plansHtml(true)}</dialog>`;
+<dialog id="dlg-plans"><button class="x" data-close>&times;</button><h3>Get credits</h3><p>Generation runs on paid AI models, so it needs credits. Monthly plans cancel anytime; the Holiday pack is a one-time payment.</p>${plansHtml(true)}</dialog>`;
 }
 
 function plansHtml(inDialog) {
-  return `<div class="plans">${Object.entries(PLANS).map(([k, p]) => `<div class="plan"><h3>${p.label}</h3><div class="p">${p.price}<small>/month</small></div>
-<ul><li>${p.credits} credits every month</li><li>≈ ${perPlan(k, 'video')} videos or ${perPlan(k, 'photo')} photos</li><li>All effects, no watermark</li><li>Failed runs refunded</li></ul>
+  return `<div class="plans">${Object.entries(PLANS).map(([k, p]) => `<div class="plan"><h3>${p.label}</h3><div class="p">${p.price}<small>${p.once ? ' one-time' : '/month'}</small></div>
+<ul><li>${p.once ? `${p.credits} credits, pay once — no subscription` : `${p.credits} credits every month`}</li><li>≈ ${perPlan(k, 'video')} videos or ${perPlan(k, 'photo')} photos</li><li>All effects, no watermark</li><li>Failed runs refunded</li></ul>
 <button class="btn red" data-plan="${k}" style="width:100%">${inDialog ? 'Continue' : 'Get ' + p.label}</button></div>`).join('')}</div>`;
 }
 
@@ -73,7 +73,7 @@ function toolHtml(p) {
 const sitemap = [];
 for (const p of pages) {
   const jsonld = [
-    { '@context': 'https://schema.org', '@type': 'WebApplication', name: p.h1, url: url(p.slug), applicationCategory: 'MultimediaApplication', operatingSystem: 'Any (web browser)', offers: Object.values(PLANS).map((x) => ({ '@type': 'Offer', price: x.price.replace('$', ''), priceCurrency: 'USD' })), description: p.description },
+    { '@context': 'https://schema.org', '@type': 'WebApplication', name: p.h1, url: url(p.slug), applicationCategory: 'MultimediaApplication', operatingSystem: 'Any (web browser)', offers: Object.values(PLANS).map((x) => ({ '@type': 'Offer', name: x.once ? x.label + ' (one-time)' : x.label + ' (monthly)', price: x.price.replace('$', ''), priceCurrency: 'USD' })), description: p.description },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   ];
   const others = pages.filter((x) => x !== p).map((x) => `<li><a href="/${x.slug ? x.slug + '/' : ''}">${esc(x.h1)}</a></li>`).join('');
@@ -91,22 +91,24 @@ ${p.sections.map(([h, t]) => `<h2>${esc(h)}</h2><p>${esc(t)}</p>`).join('')}
 }
 
 const simple = (slug, title, description, html) => { write(slug + '/index.html', shell({ slug, title, description, body: `<section class="copy" style="padding-top:20px">${html}</section>` })); sitemap.push(url(slug)); };
-simple('pricing', 'Pricing – Home Alone AI', 'Home Alone AI plans: Starter $9.90/month (100 credits) and Pro $19.90/month (220 credits). Photo effects 2 credits, videos 10 credits.',
-  `<h1>Pricing</h1><p class="lead">Photo effects use 2 credits, video effects 10. Credits roll over while your plan is active. Failed generations are refunded automatically. </p>${plansHtml(false)}
-<h2>Cancelling</h2><p>Sign in and click <b>Manage plan</b> at the top of any page to cancel, change your card or download invoices (the link in your receipt email works too). You keep your credits until the end of the paid month.</p>
+simple('pricing', 'Pricing – Home Alone AI', 'Home Alone AI pricing: your first photo is free. Holiday pack $4.99 one-time (30 credits), Starter $9.90/month (100 credits), Pro $19.90/month (220 credits). Photos 2 credits, videos 10.',
+  `<h1>Pricing</h1><p class="lead">Your first photo is free: new accounts get 2 credits, enough for one photo effect. Photo effects use 2 credits, video effects 10. Credits roll over while your plan is active. Failed generations are refunded automatically. </p>${plansHtml(false)}
+<h2>One-time or monthly?</h2><p>The Holiday pack is a single $4.99 payment for 30 credits (3 videos or 15 photos) — no subscription, nothing to cancel. Starter and Pro renew monthly until you cancel.</p>
+<h2>Cancelling</h2><p>Sign in and click <b>Manage plan</b> at the top of any page to cancel a monthly plan, change your card or download invoices (the link in your receipt email works too). You keep your credits until the end of the paid month.</p>
 <h2>How long are results kept?</h2><p>Download your photo or video right after it is made. Result links are hosted by our AI provider and can expire after a few days; we do not keep a copy.</p>
-<h2>Why isn't it free?</h2><p>Each video runs a paid AI video model (about 5 seconds of Kling video plus an image step). Plans keep the price per video well under what the models cost on their own sites.</p>`);
+<h2>Is it free?</h2><p>Your first photo is free: every new account gets 2 credits, enough for one photo effect (we cap the number of free accounts per day, so on very busy days new accounts may start at 0). Videos are not free: each one runs a paid AI video model (about 5 seconds of Kling video plus an image step). The pack and plans keep the price per video well under what the models cost on their own sites.</p>`);
 simple('privacy', 'Privacy – Home Alone AI', 'How Home Alone AI handles your photos and account data.',
   `<h1>Privacy</h1><p>Last updated: ${new Date().toISOString().slice(0, 10)}</p>
 <h2>Your photos</h2><p>The photo you upload is sent to our AI provider (fal.ai, which runs the image and video models) only to make your result. We do not keep your uploaded photo on our servers. Results are stored by the provider at a private-by-obscurity link so you can download them; save your files, links may expire.</p>
 <h2>Account data</h2><p>We store your email address, your credit balance, your generation history (effect, time, result link) and your subscription status. Payments are processed by Creem (our merchant of record); we never see your card number.</p>
-<h2>Analytics</h2><p>We count page views and button clicks as anonymous daily totals. No advertising cookies. A single session cookie keeps you signed in.</p>
+<h2>Emails</h2><p>Besides sign-in links and receipts, we may email account holders about the service itself (for example when plans open or a new effect launches). Not often, and never sold or shared. To opt out, just reply to any of these emails and we will stop.</p>
+<h2>Analytics</h2><p>We count page views and button clicks as anonymous daily totals, including which kind of site or link first brought a browser here (stored in your browser only). No advertising cookies. A single session cookie keeps you signed in.</p>
 <h2>Deleting your data</h2><p>Email hello@${new URL(SITE).hostname} from your account email and we will delete your account and history within 7 days.</p>`);
 simple('terms', 'Terms – Home Alone AI', 'Terms of use for Home Alone AI.',
   `<h1>Terms of use</h1><p>Last updated: ${new Date().toISOString().slice(0, 10)}</p>
 <h2>What you may upload</h2><p>Only photos of yourself, or of people who gave you permission. For anyone under 18 you must be their parent or legal guardian. No nudity, no public figures without consent, nothing meant to deceive, harass or impersonate.</p>
 <h2>What you get</h2><p>AI-generated images and videos for personal and social-media use. Results vary; you can always generate again. Do not present results as real footage.</p>
-<h2>Plans and refunds</h2><p>Plans renew monthly until cancelled. Credits from a failed generation are returned automatically. For billing problems contact us or Creem, our merchant of record.</p>
+<h2>Plans and refunds</h2><p>Starter and Pro renew monthly until cancelled. The Holiday pack is a one-time payment and does not renew. Credits from a failed generation are returned automatically. For billing problems contact us or Creem, our merchant of record.</p>
 <h2>Not affiliated</h2><p>${BRAND} is an independent fan tool, not affiliated with 20th Century Studios or The Walt Disney Company. We do not use any film footage, audio or characters.</p>`);
 // small utility pages (not in sitemap)
 write('signed-in/index.html', shell({ slug: 'signed-in', title: 'Signed in – Home Alone AI', description: 'Signed in.', body: '<section class="copy" style="padding-top:20px"><h1>You are signed in</h1><p><a class="btn red" href="/">Make your Home Alone video</a></p></section>' }).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"'));

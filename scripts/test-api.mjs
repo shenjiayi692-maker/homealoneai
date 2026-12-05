@@ -15,7 +15,9 @@ const D1 = { prepare(sql) { let args = []; const st = { bind(...a) { args = a; r
 
 const kv = new Map();
 const KV = { async put(k, v, o) { kv.set(k, { v, m: o && o.metadata }); }, async getWithMetadata(k) { const e = kv.get(k); return e ? { value: e.v, metadata: e.m } : { value: null, metadata: null }; }, async list({ prefix }) { return { keys: [...kv].filter(([k]) => k.startsWith(prefix)).map(([name, e]) => ({ name, metadata: e.m })) }; } };
-const env = { APP: D1, SAMPLES: KV, ADMIN_EMAILS: 'Admin@Example.com, other@x.io', FAL_KEY: 'k', CREEM_API_KEY: 'ck', CREEM_WEBHOOK_SECRET: 'whsec', CREEM_PRODUCT_STARTER: 'prod_s', CREEM_PRODUCT_PRO: 'prod_p', GOOGLE_CLIENT_ID: 'gid', RESEND_API_KEY: 'rk' };
+const counts = []; // shared anonymous counter (binding DB): records the bound values of each upsert
+const DB = { prepare() { let args = []; const st = { bind(...a) { args = a; return st; }, async run() { counts.push(args); return { meta: { changes: 1 } }; } }; return st; } };
+const env = { APP: D1, DB, SAMPLES: KV, ADMIN_EMAILS: 'Admin@Example.com, other@x.io', FAL_KEY: 'k', CREEM_API_KEY: 'ck', CREEM_WEBHOOK_SECRET: 'whsec', CREEM_PRODUCT_STARTER: 'prod_s', CREEM_PRODUCT_PRO: 'prod_p', GOOGLE_CLIENT_ID: 'gid', RESEND_API_KEY: 'rk', FREE_DAILY_CAP: '0' }; // free grants tested separately at the end
 const ORIGIN = 'https://homealoneai.app';
 
 // ---- fetch mock ----
@@ -85,6 +87,8 @@ ok(r.res.status === 400, 'generate: unknown effect');
 r = await call(checkout.onRequestPost, req('/api/checkout', { method: 'POST', body: { plan: 'starter' } }));
 const uid = db.prepare('SELECT id FROM users').get().id;
 ok(r.j.url.includes('p=prod_s') && r.j.url.includes('u=' + uid), 'checkout: Creem URL with product + user metadata');
+r = await call(checkout.onRequestPost, req('/api/checkout', { method: 'POST', body: { plan: 'pack', src: 'utm:youtube' } }));
+ok(r.res.status === 503 && /Holiday pack/.test(r.j.error), 'checkout: pack product unset → graceful 503');
 
 // webhook: bad sig, then checkout.completed + subscription.paid for the SAME transaction → one grant
 const cc = JSON.stringify({ id: 'evt_1', eventType: 'checkout.completed', object: { order: { transaction: 'tran_1', product: 'prod_s' }, product: { id: 'prod_s' }, customer: { id: 'cust_1', email: 'jia@example.com' }, metadata: { user_id: uid } } });
@@ -98,6 +102,7 @@ ok(r.j.outcome === 'duplicate' && credits() === 100, 'webhook: same transaction 
 const sp2 = sp.replace('tran_1', 'tran_2').replace('prod_s"', 'prod_p"').replace('prod_s"', 'prod_p"');
 r = await call(hook.onRequestPost, req('/api/webhook/creem', { method: 'POST', body: sp2, origin: '', headers: { 'creem-signature': sign(sp2) } }));
 ok(r.j.outcome === 'granted 220' && credits() === 320, 'webhook: renewal (pro) found by customer id, +220');
+ok(counts.at(-1) && counts.at(-1)[4] === 'pro', 'paid counter: plan only when no source');
 
 r = await call(me.onRequestGet, req('/api/me'));
 ok(r.j.user.plan === true && r.j.config.pay === true, 'me: plan flag after payment');
@@ -221,6 +226,44 @@ env.FAL_KEY = live;
 r = await call(logout.onRequestPost, req('/api/auth/logout', { method: 'POST', body: {} }));
 r = await call(me.onRequestGet, req('/api/me'));
 ok(r.j.user === null, 'logout ends session');
+
+// one-time pack with first-touch source: checkout metadata → webhook grant (+30) → paid counter "pack:<src>"; pack alone is not a plan
+env.CREEM_PRODUCT_PACK = 'prod_k';
+r = await call(google.onRequestPost, req('/api/auth/google', { method: 'POST', body: { credential: 'good' }, cookie: '' }));
+sid = (r.res.headers.get('set-cookie') || '').match(/sid=([0-9a-f]+)/)?.[1];
+let lastCheckout = null; const f0 = globalThis.fetch;
+globalThis.fetch = async (u, init) => { if (String(u).includes('/v1/checkouts')) lastCheckout = JSON.parse(init.body); return f0(u, init); };
+r = await call(checkout.onRequestPost, req('/api/checkout', { method: 'POST', body: { plan: 'pack', src: 'UTM:YouTube<script>' } }));
+globalThis.fetch = f0;
+ok(r.j.url.includes('p=prod_k') && lastCheckout.metadata.src === 'utm:youtubescript' && lastCheckout.metadata.plan === 'pack', 'checkout: pack product + cleaned src in metadata');
+db.prepare("INSERT INTO users (id, email, credits) VALUES ('u_pk', 'pack@example.com', 0)").run();
+const pk = JSON.stringify({ id: 'evt_k', eventType: 'checkout.completed', object: { order: { transaction: 'tran_k', product: 'prod_k' }, product: { id: 'prod_k' }, customer: { id: 'cust_k', email: 'pack@example.com' }, metadata: { user_id: 'u_pk', plan: 'pack', src: 'utm:youtube' } } });
+r = await call(hook.onRequestPost, req('/api/webhook/creem', { method: 'POST', body: pk, origin: '', headers: { 'creem-signature': sign(pk) } }));
+ok(r.j.outcome === 'granted 30' && db.prepare("SELECT credits FROM users WHERE id = 'u_pk'").get().credits === 30, 'webhook: one-time pack grants 30');
+ok(counts.at(-1)[3] === 'paid' && counts.at(-1)[4] === 'pack:utm:youtube', 'paid counter: plan:src');
+const pkSid = 'pksess'; db.prepare("INSERT INTO sessions (token, user_id, expires) VALUES (?, 'u_pk', ?)").run(pkSid, Date.now() + 1e9);
+r = await call(me.onRequestGet, req('/api/me', { cookie: 'sid=' + pkSid }));
+ok(r.j.user.credits === 30 && r.j.user.plan === false, 'me: pack buyer has credits but no subscription plan');
+delete env.CREEM_PRODUCT_PACK;
+
+// free first photo: new accounts get 2 credits up to FREE_DAILY_CAP per UTC day; existing accounts never; table missing → 0
+const { userByEmail } = await import(path.join(root, 'lib/util.js'));
+const newUser = async (mail) => (await userByEmail(env, mail)).credits;
+delete env.FREE_DAILY_CAP; // default 150
+ok(await newUser('f1@x.io') === 2, 'free: new account gets 2 credits');
+ok(await newUser('f1@x.io') === 2, 'free: same account signing in again gets nothing more');
+env.FREE_DAILY_CAP = '2';
+ok(await newUser('f2@x.io') === 2, 'free: second account under cap');
+ok(await newUser('f3@x.io') === 0, 'free: cap reached → new account starts at 0');
+env.FREE_DAILY_CAP = '0';
+ok(await newUser('f4@x.io') === 0, 'free: cap 0 turns it off');
+env.FREE_DAILY_CAP = 'abc';
+ok(await newUser('f5@x.io') === 0, 'free: invalid cap fails closed');
+delete env.FREE_DAILY_CAP;
+db.exec('DROP TABLE free_grants');
+ok(await newUser('f6@x.io') === 0, 'free: missing free_grants table → no credit, no crash');
+r = await call(google.onRequestPost, req('/api/auth/google', { method: 'POST', body: { credential: 'good' }, cookie: '' }));
+ok(r.res.status === 200, 'free: login still works without the table');
 
 console.log(`\n${n} checks, failures: ${failures}`);
 process.exit(failures ? 1 : 0);

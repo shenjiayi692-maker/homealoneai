@@ -23,13 +23,16 @@
   // traffic source: utm_source on promo links wins (e.g. ?utm_source=reddit), else the referrer's domain
   let src = ''; try { const u = new URLSearchParams(location.search).get('utm_source'); src = u ? 'utm:' + u : document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : 'direct'; if (src === location.hostname) src = 'internal'; } catch (_) { /* ignore */ }
   ev('view', src);
+  // first-touch source (kept across visits) is attached to every funnel event as "<what>:<source>", and to checkout
+  let first = ''; try { first = localStorage.getItem('ha-src') || ''; if (!first) { first = src.toLowerCase().replace(/[^a-z0-9_.:/-]+/g, '').slice(0, 24) || 'direct'; localStorage.setItem('ha-src', first); } } catch (_) { first = 'unknown'; }
+  const evs = (e, what) => ev(e, (what + ':' + first).slice(0, 40));
 
   function renderAcct() {
     const a = $('#acct'); if (!a) return;
-    if (me) a.innerHTML = `<span>${me.credits} credits</span> ${me.plan ? '<button class="btn ghost" data-portal>Manage plan</button>' : '<button class="btn ghost" data-plan-open>Get credits</button>'} <button class="btn ghost" data-logout>Sign out</button>`;
+    if (me) a.innerHTML = `<span>${me.credits} credits</span> ${me.plan ? '<button class="btn ghost" data-portal>Manage plan</button>' : ''} <button class="btn ghost" data-plan-open>Get credits</button> <button class="btn ghost" data-logout>Sign out</button>`;
     else a.innerHTML = '<button class="btn ghost" data-login>Sign in</button>';
     const n = $('#credits-note');
-    if (n) n.textContent = !cfg.live ? 'Generation opens very soon — sign in and we\'ll email you.' : me ? `You have ${me.credits} credits.` : 'Sign in, pick a plan, generate. Failed runs are refunded.';
+    if (n) n.textContent = !cfg.live ? 'Generation opens very soon — sign in and we\'ll email you.' : me ? `You have ${me.credits} credits.` : 'Your first photo is free — sign in and generate. Videos need credits. Failed runs are refunded.';
   }
   document.addEventListener('click', async (e) => {
     if (e.target.matches('[data-plan-open]')) open('#dlg-plans');
@@ -39,8 +42,8 @@
   async function buy(plan, btn) {
     if (!me) { sessionStorage.setItem('after-login', 'plans'); return open('#dlg-login'); }
     if (!cfg.pay) return alert('Plans open in the next few days. You are signed in — we will email you when they are live.');
-    btn.disabled = true; ev('checkout', plan);
-    try { const j = await api('/api/checkout', { plan }); location.href = j.url; }
+    btn.disabled = true; evs('checkout', plan);
+    try { const j = await api('/api/checkout', { plan, src: first }); location.href = j.url; }
     catch (err) { btn.disabled = false; alert(err.message); }
   }
 
@@ -50,7 +53,7 @@
     const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
     s.onload = () => {
       google.accounts.id.initialize({ client_id: cfg.googleClientId, callback: async (r) => {
-        try { await api('/api/auth/google', { credential: r.credential }); ev('login', 'google'); await refresh(); $('#dlg-login').close(); after(); } catch (err) { $('#email-msg').textContent = err.message; }
+        try { await api('/api/auth/google', { credential: r.credential }); evs('login', 'google'); await refresh(); $('#dlg-login').close(); after(); } catch (err) { $('#email-msg').textContent = err.message; }
       } });
       google.accounts.id.renderButton($('#gbtn'), { theme: 'filled_blue', size: 'large', width: 340, text: 'continue_with' });
     };
@@ -59,7 +62,7 @@
   const after = () => { if (sessionStorage.getItem('after-login') === 'plans') { sessionStorage.removeItem('after-login'); if (me && me.credits < 2) open('#dlg-plans'); } };
   $('#email-form')?.addEventListener('submit', async (e) => {
     e.preventDefault(); const m = $('#email-msg'); m.textContent = 'Sending…';
-    try { await api('/api/auth/email', { email: e.target.email.value, back: location.pathname }); m.textContent = 'Check your inbox for the sign-in link (and the spam folder).'; ev('login', 'email-sent'); }
+    try { await api('/api/auth/email', { email: e.target.email.value, back: location.pathname }); m.textContent = 'Check your inbox for the sign-in link (and the spam folder).'; evs('login', 'email-sent'); }
     catch (err) { m.textContent = err.message; }
   });
 
@@ -89,8 +92,8 @@
       c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
       image = c.toDataURL('image/jpeg', 0.88);
       $('#drop-msg').innerHTML = `<img src="${image}" alt="your photo">Tap to change photo`;
-      ev('upload', 'ok');
-    } catch (_) { image = null; status.innerHTML = '<span class="err">Could not read that image. Try a JPG or PNG (on iPhone: Share → Save as JPEG, or take a screenshot).</span>'; ev('upload', 'fail'); }
+      evs('upload', 'ok');
+    } catch (_) { image = null; status.innerHTML = '<span class="err">Could not read that image. Try a JPG or PNG (on iPhone: Share → Save as JPEG, or take a screenshot).</span>'; evs('upload', 'fail'); }
   }
 
   async function generate() {
@@ -100,7 +103,7 @@
     if (!$('#consent').checked) return (status.innerHTML = '<span class="err">Please confirm you have permission to use this photo.</span>');
     if (!me) { sessionStorage.setItem('after-login', 'plans'); return open('#dlg-login'); }
     if (!cfg.live) return (status.innerHTML = 'Generation opens very soon. You\'re signed in — we\'ll email you the moment it\'s live.');
-    go.disabled = true; result.innerHTML = ''; ev('generate', fx);
+    go.disabled = true; result.innerHTML = ''; evs('generate', fx);
     status.innerHTML = 'Sending your photo…<div class="bar"><i></i></div>';
     try {
       const j = await api('/api/generate', { effect: fx, image });
@@ -119,13 +122,13 @@
       const s = Math.round((Date.now() - t0) / 1000);
       let j; try { j = await api('/api/job?id=' + encodeURIComponent(id)); } catch (err) { if (s > 900) throw err; continue; }
       if (j.status === 'done') {
-        status.textContent = 'Done! Save it — links can expire.'; ev('gen_ok', kind);
+        status.textContent = 'Done! Save it — links can expire.'; evs('gen_ok', kind);
         result.innerHTML = kind === 'video'
           ? `<video src="${j.url}" controls autoplay loop playsinline></video><p><a class="btn red" href="${j.url}" download target="_blank" rel="noopener">Download MP4</a></p>`
           : `<img src="${j.url}" alt="Your Home Alone AI result"><p><a class="btn red" href="${j.url}" download target="_blank" rel="noopener">Download image</a></p>`;
         return;
       }
-      if (j.status === 'failed') { ev('gen_fail', kind); if (typeof j.credits === 'number') { me.credits = j.credits; renderAcct(); } throw new Error((j.error || 'Generation failed.') + ' Your credits were refunded.'); }
+      if (j.status === 'failed') { evs('gen_fail', kind); if (typeof j.credits === 'number') { me.credits = j.credits; renderAcct(); } throw new Error((j.error || 'Generation failed.') + ' Your credits were refunded.'); }
       const step = j.stage === 'video' ? 'Animating your scene (step 2 of 2)…' : kind === 'video' ? 'Building your 1990 scene (step 1 of 2)…' : 'Developing your 1990 photo…';
       status.innerHTML = `${step} ${s}s<div class="bar"><i></i></div>`;
     }

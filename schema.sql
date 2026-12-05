@@ -41,3 +41,8 @@ CREATE TABLE IF NOT EXISTS payments (
   credits INTEGER NOT NULL,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+-- free first photo: number of new accounts given free credits per UTC day (capped by env FREE_DAILY_CAP, default 150)
+CREATE TABLE IF NOT EXISTS free_grants (
+  day TEXT PRIMARY KEY,
+  n INTEGER NOT NULL DEFAULT 0
+);
