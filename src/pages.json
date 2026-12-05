@@ -5,7 +5,7 @@
     "description": "Home Alone AI: upload one photo and get yourself in the 1990 Christmas-movie look — the aftershave scream video, a 90s Christmas movie still, the booby-trap defender and more.",
     "h1": "Home Alone AI",
     "lead": "Upload one photo of yourself and get the Home Alone trend in seconds: the hands-on-cheeks aftershave scream as a 5-second video, or a 1990 Christmas movie still. Your face, the 90s film look.",
-    "effects": ["scream-video", "scream-photo", "christmas-still", "trap-photo", "trap-video", "nyc-video"],
+    "effects": ["scream-video", "scream-photo", "christmas-still", "family-portrait", "movie-poster", "trap-photo", "trap-video", "nyc-video"],
     "sections": [
       ["What is the Home Alone AI trend?", "Every December people re-watch the 1990 Christmas comedy, and this year the trend is to put yourself in it. The favourite is the aftershave scream: palms on your cheeks, mouth wide open, staring into the bathroom mirror. Home Alone AI does it from a single selfie — you keep your own face, and the scene gets the warm, grainy early-90s film look."],
       ["How it works", "1. Pick an effect. 2. Upload a clear, front-facing photo (one person, good light). 3. Generate. Photo effects are ready in about 20 seconds; videos take 1–3 minutes because we first build the 90s scene around you and then animate it with a video model."],
@@ -44,7 +44,7 @@
     "description": "Home Alone AI photo generator: turn a selfie into a 1990 Christmas movie still — the grand hall with the tree, the scream at the mirror, or setting booby traps on the stairs.",
     "h1": "Home Alone AI Photo",
     "lead": "Three photo effects in the early-90s Christmas-movie look. Your face stays yours; the house, the lights and the film grain come from 1990.",
-    "effects": ["christmas-still", "scream-photo", "trap-photo"],
+    "effects": ["christmas-still", "family-portrait", "movie-poster", "scream-photo", "trap-photo"],
     "sections": [
       ["The three photo effects", "90s Christmas Movie Still: you in a big red-brick house at night with a giant tree and coloured bulbs. Scream Photo: the hands-on-cheeks mirror moment. Booby-Trap Defender: you on the stairs with toy cars, paint cans on ropes and a battle plan on the wall."],
       ["Use it for", "Christmas cards, a festive profile picture, a 'which character are you' post, or a before/after carousel with your original selfie."]
