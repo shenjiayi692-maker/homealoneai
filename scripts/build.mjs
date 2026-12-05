@@ -26,6 +26,8 @@ for (const f of ['app.js', 'admin.js', 'styles.css']) { const s = fs.readFileSyn
 const samples = new Set(fs.existsSync(path.join(root, 'public/samples')) ? fs.readdirSync(path.join(root, 'public/samples')) : []);
 
 const NAV = [['/home-alone-scream-ai/', 'Scream'], ['/home-alone-ai-photo/', 'Photo'], ['/home-alone-ai-video/', 'Video'], ['/home-alone-ai-trend/', 'How to'], ['/pricing/', 'Pricing']];
+// keyword anchors for in-body internal links (one per page)
+const ANCHOR = { '': 'Home Alone AI', 'home-alone-scream-ai': 'Home Alone scream AI', 'home-alone-ai-photo': 'Home Alone AI photo', 'home-alone-ai-video': 'Home Alone AI video', 'home-alone-ai-trend': 'how to do the Home Alone AI trend' };
 const url = (slug) => `${SITE}/${slug ? slug + '/' : ''}`;
 
 function shell({ slug, title, description, body, jsonld = [] }) {
@@ -75,8 +77,10 @@ for (const p of pages) {
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   ];
   const others = pages.filter((x) => x !== p).map((x) => `<li><a href="/${x.slug ? x.slug + '/' : ''}">${esc(x.h1)}</a></li>`).join('');
+  const also = pages.filter((x) => x !== p).map((x) => `<a href="/${x.slug ? x.slug + '/' : ''}">${esc(ANCHOR[x.slug] || x.h1)}</a>`).join(' · ');
   const body = `<div class="hero"><span class="tag">▶ PLAY · DEC 1990</span><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p></div>
 ${toolHtml(p)}
+<p class="also">Also try: ${also}</p>
 <section class="copy">${(p.prompts || []).length ? `<h2>Free prompts</h2>${p.prompts.map(([t, s]) => `<p><b>${esc(t)}</b></p><div class="prompt"><button data-copy>Copy</button>${esc(s)}</div>`).join('')}` : ''}
 ${p.sections.map(([h, t]) => `<h2>${esc(h)}</h2><p>${esc(t)}</p>`).join('')}
 <h2>Pricing</h2>${plansHtml(false)}
