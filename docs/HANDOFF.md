@@ -109,3 +109,10 @@
 - 效果：黑白奢华风人像视频。
 - 域名：可注册 auraflex.ai（$89.98/年，最少 2 年）、auraflex.now；flexaura.io / .app / .xyz 已被注册。**待 Jiayi 决定买哪个。**
 - 做法：复用本仓库代码（特效全在 lib/effects.js、页面在 src/pages.json），另开仓库和域名；时机是 homealoneai.app 上线并提交 GSC 之后。
+
+### 2026-12-05 23:20 第二轮优化上线（17160fb）
+- 免费首图：新账号送 2 积分（1 张照片），每天总上限 FREE_DAILY_CAP（默认 150）；D1 已建 free_grants 表。
+- 一次性节日包 $4.99 / 30 积分（PLANS.pack，env CREEM_PRODUCT_PACK）：**开正式收款时在 Creem live 建一次性商品，把 prod_ ID 填进 Cloudflare 变量**；先用 test 模式真买一次验证。
+- 首次来源归因：localStorage ha-src；upload/login/generate/gen_ok/gen_fail/checkout 的 detail 变为 `<值>:<来源>`；Creem metadata.src；paid 计数 detail=plan:src。
+- SEO：/home-alone-ai-video/ 顶部放样片；新内页 /home-alone-new-york-ai/（不用 prank 一词：搜出来是"AI 流浪汉恶作剧"负面新闻）；首页加两条内链；已在 GSC 请求收录新页。
+- 新特效：family-portrait、movie-poster（照片 2 积分），样片已在 /admin/ 生成保存。
