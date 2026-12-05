@@ -92,6 +92,6 @@
 | Product Hunt | ✅ 12/5 已定时 12/9 发布（北京 12/9 16:01 上首页 24h）；标签 AI/Video/Photo & Video，Payment Required，maker 首评已写。Creem 未正式收款前若 12/8 还没开，改期（可随时改） |
 | SaaSHub | ✅ 12/5 免费队列已提交（1–12 周）|
 | Uneed | ✅ 产品页已建（uneed.best/tool/home-alone-ai，DR77），待选免费发布日期 |
-| AI Valley | ✅ 12/5 Jiayi 手动提交 |
+| AI Valley | 表单提交卡住，Jiayi 12/6 再试（aivalley.ai/submit-tool/） |
 | AI Tools Directory | 基础字段已填，三段描述 Jiayi 人工写后提交 |
 | www http 522 | ✅ 打开 Always Use HTTPS |
