@@ -7,13 +7,13 @@ Every post: label as AI-generated where the platform offers it; link with `?utm_
 | Date | Clip / pin | TikTok | Reels (IG) | Shorts (YT) | Pin |
 |---|---|---|---|---|---|
 | 12/5 | site NYC sample | scheduled | — | — | — |
-| 12/6 | 1 traps | scheduled | post | post | post |
-| 12/7 | 2 dad + ice cream | scheduled | post | post | post |
-| 12/8 | 3 aftershave scream | scheduled | post | post | post |
-| 12/9 | 4 stairs sled | scheduled | post | post | post |
-| 12/10 | 5 window watch | scheduled | post | post | post |
-| 12/11 | 6 jumping on the bed | scheduled | post | post | post |
-| 12/12 | 7 New York 1992 | scheduled | post | post | post |
+| 12/6 | 1 traps | scheduled | posted 12/5 | scheduled | scheduled |
+| 12/7 | 2 dad + ice cream | scheduled | to schedule in app | scheduled | scheduled |
+| 12/8 | 3 aftershave scream | scheduled | to schedule in app | scheduled | scheduled |
+| 12/9 | 4 stairs sled | scheduled | to schedule in app | scheduled | scheduled |
+| 12/10 | 5 window watch | scheduled | to schedule in app | scheduled | scheduled |
+| 12/11 | 6 jumping on the bed | scheduled | to schedule in app | scheduled | scheduled |
+| 12/12 | 7 New York 1992 | scheduled | to schedule in app | scheduled | scheduled |
 
 ## Copy
 
@@ -33,3 +33,9 @@ Shared tail (Reels / TikTok): `Want your own face in a 90s Christmas movie? Link
 YouTube description (all): `Made from one selfie with AI – make yours at https://homealoneai.app/?utm_source=youtube 🎄 Everyone in this video is AI-generated. Independent fan project, not affiliated with the film.` Mark "Altered or synthetic content: Yes".
 
 Pin description (all): `Turn one selfie into a 1990 Christmas movie scene: the Home Alone scream, booby traps, snowy New York. AI Christmas trend idea for TikTok and Reels. Everyone pictured is AI-generated.` Link `https://homealoneai.app/?utm_source=pinterest`, board "Home Alone AI Christmas Trend".
+
+
+## Status (12/5)
+- YouTube Shorts 1–7 scheduled 09:00 GMT+8, AI label on, not made for kids.
+- Pinterest pins 1–7 scheduled 09:00 on board "Home Alone AI Christmas Trend", AI-modified label on.
+- Instagram: avatar + bio set; Reel 1 posted 12/5. IG web has no scheduling and no website field — add bio link and schedule Reels 2–7 in the mobile app (Advanced settings → Schedule). Turn on "AI label" each time.
