@@ -27,7 +27,14 @@ const samples = new Set(fs.existsSync(path.join(root, 'public/samples')) ? fs.re
 
 const NAV = [['/home-alone-scream-ai/', 'Scream'], ['/home-alone-ai-photo/', 'Photo'], ['/home-alone-ai-video/', 'Video'], ['/home-alone-ai-trend/', 'How to'], ['/pricing/', 'Pricing']];
 // keyword anchors for in-body internal links (one per page)
-const ANCHOR = { '': 'Home Alone AI', 'home-alone-scream-ai': 'Home Alone scream AI', 'home-alone-ai-photo': 'Home Alone AI photo', 'home-alone-ai-video': 'Home Alone AI video', 'home-alone-ai-trend': 'how to do the Home Alone AI trend' };
+const ANCHOR = { '': 'Home Alone AI', 'home-alone-scream-ai': 'Home Alone scream AI', 'home-alone-ai-photo': 'Home Alone AI photo', 'home-alone-ai-video': 'Home Alone AI video', 'home-alone-ai-trend': 'how to do the Home Alone AI trend', 'home-alone-new-york-ai': 'Home Alone New York AI video' };
+// section text: plain text plus [anchor](/internal-path/) links; an array of strings renders as numbered steps
+const rich = (t) => esc(t).replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
+const sectionHtml = ([h, t]) => `<h2>${esc(h)}</h2>${Array.isArray(t) ? `<ol>${t.map((x) => `<li>${rich(x)}</li>`).join('')}</ol>` : `<p>${rich(t)}</p>`}`;
+// optional real sample result right under the hero (served from KV at /samples/<effect-id>)
+const sampleHtml = (id) => { if (!id) return ''; const e = EFFECTS[id]; if (!e) throw new Error(`unknown sample ${id}`);
+  const m = e.kind === 'video' ? `<video src="/samples/${id}" muted playsinline loop controls preload="metadata" aria-label="${esc(e.label)} example"></video>` : `<img src="/samples/${id}" alt="${esc(e.label)} example" loading="lazy">`;
+  return `<figure class="sample">${m}<figcaption>Example made on this site from a fictional AI-generated person</figcaption></figure>`; };
 const url = (slug) => `${SITE}/${slug ? slug + '/' : ''}`;
 
 function shell({ slug, title, description, body, jsonld = [] }) {
@@ -78,11 +85,11 @@ for (const p of pages) {
   ];
   const others = pages.filter((x) => x !== p).map((x) => `<li><a href="/${x.slug ? x.slug + '/' : ''}">${esc(x.h1)}</a></li>`).join('');
   const also = pages.filter((x) => x !== p).map((x) => `<a href="/${x.slug ? x.slug + '/' : ''}">${esc(ANCHOR[x.slug] || x.h1)}</a>`).join(' · ');
-  const body = `<div class="hero"><span class="tag">▶ PLAY · DEC 1990</span><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p></div>
+  const body = `<div class="hero${p.sample ? ' has-sample' : ''}"><div><span class="tag">▶ PLAY · DEC 1990</span><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p></div>${sampleHtml(p.sample)}</div>
 ${toolHtml(p)}
 <p class="also">Also try: ${also}</p>
 <section class="copy">${(p.prompts || []).length ? `<h2>Free prompts</h2>${p.prompts.map(([t, s]) => `<p><b>${esc(t)}</b></p><div class="prompt"><button data-copy>Copy</button>${esc(s)}</div>`).join('')}` : ''}
-${p.sections.map(([h, t]) => `<h2>${esc(h)}</h2><p>${esc(t)}</p>`).join('')}
+${p.sections.map(sectionHtml).join('')}
 <h2>Pricing</h2>${plansHtml(false)}
 <h2>FAQ</h2>${p.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
 <h2>More Home Alone AI effects</h2><ul>${others}</ul></section>`;

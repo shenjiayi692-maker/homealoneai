@@ -60,3 +60,9 @@ dialog input[type=email]{width:100%;padding:10px;border:1px solid var(--line);bo
 
 .also{margin:14px 0 0;color:var(--mute)}
 .also a{color:inherit;text-decoration:underline}
+.hero.has-sample{display:grid;grid-template-columns:1fr 250px;gap:32px;align-items:start}
+.sample{margin:14px 0 0;max-width:250px}
+.sample video,.sample img{display:block;width:100%;aspect-ratio:9/16;max-height:533px;object-fit:cover;border-radius:8px;background:#000}
+.sample figcaption{font:13px/1.4 system-ui,sans-serif;color:var(--mute);margin-top:6px}
+section.copy ol{padding-left:22px}section.copy li{margin:6px 0}
+@media(max-width:760px){.hero.has-sample{display:block}.sample{max-width:220px}}

@@ -9,7 +9,8 @@
     "sections": [
       ["What is the Home Alone AI trend?", "Every December people re-watch the 1990 Christmas comedy, and this year the trend is to put yourself in it. The favourite is the aftershave scream: palms on your cheeks, mouth wide open, staring into the bathroom mirror. Home Alone AI does it from a single selfie — you keep your own face, and the scene gets the warm, grainy early-90s film look."],
       ["How it works", "1. Pick an effect. 2. Upload a clear, front-facing photo (one person, good light). 3. Generate. Photo effects are ready in about 20 seconds; videos take 1–3 minutes because we first build the 90s scene around you and then animate it with a video model."],
-      ["Which effect should I pick?", "For TikTok and Reels pick the Aftershave Scream Video — it is the one people recognise instantly. For a profile picture or a Christmas card pick the 90s Christmas Movie Still. The Booby-Trap and New York effects are for a second post once your friends have seen the scream."]
+      ["Which effect should I pick?", "For TikTok and Reels pick the Aftershave Scream Video — it is the one people recognise instantly. For a profile picture or a Christmas card pick the 90s Christmas Movie Still. The Booby-Trap and New York effects are for a second post once your friends have seen the scream."],
+      ["Just the videos, or the New York version", "If you only want moving clips, the [Home Alone AI video generator](/home-alone-ai-video/) page puts the scream, booby-trap and New York videos side by side with a real example at the top. If you want the city half of the trend, the [Home Alone New York AI video](/home-alone-new-york-ai/) page puts you on a snowy 1992 Manhattan sidewalk at Christmas and has free prompts you can paste into other apps."]
     ],
     "faq": [
       ["Is Home Alone AI free?", "Your first photo is free: new accounts get 2 credits, enough for one photo effect. Videos run a paid video model, so they need credits: the Holiday pack is $4.99 once for 30 credits (no subscription), Starter is $9.90/month for 100 credits, Pro is $19.90/month for 220 credits. A photo effect uses 2 credits, a video uses 10. If a generation fails, the credits go back automatically."],
@@ -60,15 +61,52 @@
     "description": "Home Alone AI video generator: one selfie becomes a 5-second 90s Christmas-movie clip — the aftershave scream, rigging booby traps on Christmas Eve, or lost in snowy 1992 New York.",
     "h1": "Home Alone AI Video",
     "lead": "Three 5-second video effects with sound, built from a single selfie. Made for TikTok, Reels and Shorts.",
+    "sample": "scream-video",
     "effects": ["scream-video", "trap-video", "nyc-video"],
     "sections": [
-      ["The three video effects", "Aftershave Scream: the mirror scream. Booby-Trap Video: you swing a paint can down the stairwell on Christmas Eve and grin at the camera. 1992 New York Christmas: you spin around on a snowy Manhattan sidewalk with yellow cabs and a giant lit tree behind you."],
+      ["The three video effects", "Aftershave Scream: the mirror scream. Booby-Trap Video: you swing a paint can down the stairwell on Christmas Eve and grin at the camera. 1992 New York Christmas: you spin around on a snowy Manhattan sidewalk with yellow cabs and a giant lit tree behind you (prompts and tips for that one are on the [Home Alone New York AI](/home-alone-new-york-ai/) page)."],
       ["How the video is made", "Step 1 builds a 1990s scene around your face with an image model. Step 2 animates it with Kling, a video model, and adds sound. You get an MP4 to download."]
     ],
     "faq": [
       ["How much does a video cost?", "10 credits. Starter ($9.90/month, 100 credits) makes about 10 videos; Pro ($19.90/month, 220 credits) about 22."],
       ["Can I make it longer than 5 seconds?", "Not yet. 5 seconds is the length that loops well on TikTok and keeps the price low."],
       ["What if the result looks wrong?", "If the generation fails, the credits are refunded automatically. If it finishes but you don't like it, simply run it again — each run is different."]
+    ]
+  },
+  {
+    "slug": "home-alone-new-york-ai",
+    "title": "Home Alone New York AI – You in Snowy 1992 Manhattan at Christmas (Video + Prompts)",
+    "description": "Home Alone New York AI video: one selfie becomes a 5-second clip of you on a snowy 1992 Manhattan street at Christmas. Free copy-paste prompts and steps.",
+    "h1": "Home Alone New York AI Video",
+    "lead": "The city half of the trend: no suburban house this time, just you on a snowy Manhattan sidewalk in December 1992, cabs sliding past and a giant lit tree behind you. Upload one selfie for a 5-second clip with sound, or copy the prompts below into the app you already use.",
+    "sample": "nyc-video",
+    "effects": ["nyc-video", "christmas-still"],
+    "prompts": [
+      ["1. The New York still (paste with your selfie into Gemini or ChatGPT)", "Turn this into a still from a 1992 family Christmas comedy: me standing on a snowy Manhattan sidewalk at dusk in a long wool coat and a knitted scarf, a camcorder bag over my shoulder, looking up in amazement. Behind me: boxy yellow taxis with their headlights on in the slush, a huge Christmas tree covered in lights, and shop windows glowing with toys and garlands. Light snow falling, breath visible in the cold. Shot on 35mm film, warm tungsten light, soft grain, slightly faded colours. No readable signs, logos or brand names. Keep my face exactly the same."],
+      ["2. Make it move (image-to-video in Kling, Seedance, Hailuo or similar)", "The person turns slowly in a full circle on the sidewalk, looking up at the tall buildings and the falling snow, then stops and grins straight into the camera. Yellow taxis pass behind through the slush. Gentle handheld camera, 1992 Christmas film look, film grain. Keep the face the same throughout."],
+      ["3. Variant: nose against the toy-shop window", "Turn this into a still from a 1992 family Christmas comedy: me at night pressing my gloved hands against a frosted toy-shop window in Manhattan, a toy train, a wooden rocking horse and a giant teddy bear inside in warm light, street lights and passing cabs reflected in the glass, snow on my shoulders. 35mm film look. No readable signs or brand names. Keep my face exactly the same."],
+      ["4. Variant: under the giant tree with shopping bags", "Turn this into a still from a 1992 family Christmas comedy: me at night standing under an enormous Christmas tree wrapped in thousands of coloured lights in a crowded city plaza, holding paper shopping bags, skaters blurred on an ice rink below, snow falling. Wide shot, 35mm film look. No readable signs or brand names. Keep my face exactly the same."],
+      ["5. Variant: 1992 camcorder home video", "Make this look like a frame from a 1992 camcorder home video: me waving at the camera on a busy, snowy Manhattan sidewalk at Christmas, yellow cabs and holiday window lights behind me. 4:3 frame, slightly soft VHS picture, blooming highlights, colour bleeding, an orange date stamp in the bottom corner. Keep my face exactly the same."]
+    ],
+    "sections": [
+      ["What the New York version of the trend is", "The 1990 Christmas comedy got a 1992 follow-up that swapped the big suburban house for Manhattan in December. When people say \"Home Alone New York AI\" they usually mean that second look: a lone figure loose in the city at Christmas, wide-eyed in the snow and the lights. The AI version borrows only the setting and the era. You are not cast as anyone from the film; you are simply yourself, in a winter coat, on a street that looks like 1992."],
+      ["How to make it, step by step", ["Pick a selfie: one person, face sharp and well lit, looking roughly at the camera. A plain background is best; the AI replaces it anyway.", "In the tool on this page, keep 1992 New York Christmas Video selected, upload the selfie and tick the permission box.", "Press Generate. Step one builds the snowy Manhattan scene around your face (about 20 seconds); step two animates it into a 5-second clip with sound (another 1–2 minutes).", "Watch the result. If the face drifted or the spin looks stiff, run it again: every run comes out a little different.", "Download the MP4 and post it. Turn on your platform's AI-generated label.", "Doing it for free elsewhere? Paste prompt 1 with your selfie into Gemini or ChatGPT to get the still, then feed that still and prompt 2 into an image-to-video model."]],
+      ["The snowy sidewalk", "The ground sells the season more than anything else. Ask for grey slush along the curb, footprints in fresh snow on the pavement, steam rising from a street grate and breath visible in the air. Light, slow snowfall reads better on video than a blizzard, which smears into noise and hides your face."],
+      ["The yellow cabs", "Early-90s Manhattan cabs were boxy sedans, not today's minivans and hybrids. Describing them as \"boxy yellow taxis with headlights on\" and keeping them behind you, a little out of focus, gives the instant New York signal without the model inventing a modern car or a readable licence plate."],
+      ["The giant tree", "A tree several storeys tall, wrapped in multicoloured lights and towering over a plaza, is what makes the frame say Christmas in the city rather than just winter. Keep it behind your shoulder rather than directly behind your head, so your face stays the brightest thing in the shot."],
+      ["The shop windows", "Department-store and toy-shop windows are the warm light source of the scene: toy trains, rocking horses, garlands and fake snow glowing gold against the blue dusk. We tell the model to keep every sign and logo unreadable. Image models love to invent store names, and a real brand in the background is the fastest way to make a clip look fake or get it flagged."],
+      ["The camcorder feel", "1992 was the camcorder era, and a little of that texture goes a long way: slightly soft focus, blooming highlights around the lights, faded colours, gentle hand-held movement. Our video effect keeps a 35mm film look with handheld motion; prompt 5 above goes all the way to a 4:3 home-video frame with a date stamp if you want the full VHS feel."],
+      ["Dressing for 1992", "What you wear in the selfie barely matters, because the AI dresses you for the scene. But if you shoot a fresh selfie, take off earbuds and hide the phone in your hand; modern gadgets sometimes survive into the result. Long wool coats, puffy jackets, knitted scarves and earmuffs all read as early 90s."],
+      ["Video or photo?", "The New York video uses 10 credits and is the one to post on TikTok, Reels or Shorts. If you only want a picture, the 90s Christmas Movie Still on this page (2 credits) puts you in the cosy decorated house from the original 1990 look instead of the city; for a New York still, prompt 1 above is free in Gemini or ChatGPT. More clips are on the [Home Alone AI video](/home-alone-ai-video/) page."]
+    ],
+    "faq": [
+      ["Is this real movie footage?", "No. Nothing in the clip comes from the film: no frames, no audio, no characters, no actors. An image model builds a brand-new street scene around your own face, and a video model animates it. It only shares the era and the mood."],
+      ["Can it recreate a specific scene or hotel from the movie?", "No, and that is deliberate. We make an original 1992-style Manhattan street at Christmas, not a copy of a scene, a character or a real hotel interior."],
+      ["Is this one of the AI prank trends?", "No. It is just you in a Christmas scene, meant to be shared as an AI edit. Please don't send AI clips to people as if they were real events."],
+      ["Why are there no real shop names in the background?", "We instruct the model to keep all signs, logos and brand names unreadable. Our first test clip showed a real toy-store sign, so every prompt now blocks readable text."],
+      ["How long is the video and what does it cost?", "5 seconds, vertical, MP4 with model-generated sound. It uses 10 credits; Starter ($9.90/month, 100 credits) covers about 10 videos."],
+      ["Can I use the prompts in other apps?", "Yes, that is what they are for. Prompts 1, 3, 4 and 5 make stills in Gemini, ChatGPT or any image model that accepts a photo; prompt 2 animates a still in an image-to-video model such as Kling, Seedance or Hailuo."],
+      ["Can I make one with my kids?", "Yes, if you are their parent or guardian. Upload one person per run for the best likeness."]
     ]
   },
   {
