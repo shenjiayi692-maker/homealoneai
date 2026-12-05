@@ -89,5 +89,9 @@
 | AI Valley (aivalley.ai/submit-tool) | ⚠️ 表单填好点提交后一直 "submitting"（对方服务端卡住），需 Jiayi 稍后手动再点一次 |
 | AI Tools Directory | ✖ 要求人工原创描述、禁 AI 写的文案 → 不代填，Jiayi 自己写可再提交 |
 | Dofollow.tools | ✖ 免费档不给 dofollow，跳过 |
-| Product Hunt / SaaSHub / Uneed | 已打开页面，等 Jiayi 登录后 Claude 代填 |
+| Product Hunt | ✅ 12/5 已定时 12/9 发布（北京 12/9 16:01 上首页 24h）；标签 AI/Video/Photo & Video，Payment Required，maker 首评已写。Creem 未正式收款前若 12/8 还没开，改期（可随时改） |
+| SaaSHub | ✅ 12/5 免费队列已提交（1–12 周）|
+| Uneed | ✅ 产品页已建（uneed.best/tool/home-alone-ai，DR77），待选免费发布日期 |
+| AI Valley | ✅ 12/5 Jiayi 手动提交 |
+| AI Tools Directory | 基础字段已填，三段描述 Jiayi 人工写后提交 |
 | www http 522 | ✅ 打开 Always Use HTTPS |
