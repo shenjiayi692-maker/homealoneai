@@ -80,3 +80,14 @@
 | 12/3 11:00 | TikTok #1 尖叫视频 | 文案 "Did the Home Alone AI trend with one selfie… search homealoneai.app" + #homealone #homealoneai #christmas #aitrend #aivideo | 已过审公开 |
 | 12/4 09:00（定时）| TikTok #2 陷阱视频 | "Defending the house like it's 1990…" 同组标签 | 已排期 |
 | 12/5 09:00（定时）| TikTok #3 纽约视频 | "Christmas in snowy 1992 New York, starring me…" 同组标签 | 已排期 |
+
+## 外链第二轮（12/5 晚）
+依据哥飞《19 个 SEO 实战技巧》：低竞争词先找 3–5 个相关、能收录的页面做一轮，留表，2–4 周后回 GSC 看。12/5 GSC：主词 home alone ai 平均第 2.8（Google 美国实搜第 1），内页第 6.5–10，瓶颈是词量不是排名。
+| 渠道 | 状态 |
+|---|---|
+| 内链 | ✅ 每个效果页工具下加 "Also try" 关键词锚文本内链（5b9e534） |
+| AI Valley (aivalley.ai/submit-tool) | ⚠️ 表单填好点提交后一直 "submitting"（对方服务端卡住），需 Jiayi 稍后手动再点一次 |
+| AI Tools Directory | ✖ 要求人工原创描述、禁 AI 写的文案 → 不代填，Jiayi 自己写可再提交 |
+| Dofollow.tools | ✖ 免费档不给 dofollow，跳过 |
+| Product Hunt / SaaSHub / Uneed | 已打开页面，等 Jiayi 登录后 Claude 代填 |
+| www http 522 | ✅ 打开 Always Use HTTPS |
